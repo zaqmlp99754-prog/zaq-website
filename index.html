@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaq</title>
+<meta name="description" content="Personal website of Zaq — AI voice & music, crypto, and building things on the web.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<header class="nav">
+  <a class="logo" href="#">Zaq<span>.</span></a>
+  <nav>
+    <a href="#about" data-i18n="navAbout">درباره من</a>
+    <a href="#interests" data-i18n="navInterests">علاقه‌ها</a>
+    <a href="#projects" data-i18n="navProjects">پروژه‌ها</a>
+    <a href="#contact" data-i18n="navContact">تماس</a>
+    <button id="langBtn" type="button">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="hello" data-i18n="hello">سلام، من</p>
+    <h1>Zaq</h1>
+    <p class="tagline" data-i18n="tagline">با هوش مصنوعی صدا و موسیقی بازی می‌کنم، کریپتو رو دنبال می‌کنم و چیزهای جدید روی وب می‌سازم.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#projects" data-i18n="seeProjects">دیدن پروژه‌ها</a>
+      <a class="btn" href="https://github.com/zaqmlp99754-prog" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <section id="about" class="section reveal">
+    <h2 data-i18n="aboutTitle">درباره من</h2>
+    <p data-i18n="aboutText">من زک هستم. عاشق ابزارهای هوش مصنوعی‌ام، مخصوصاً اون‌هایی که با صدا و موسیقی سروکار دارن. تازه شروع کردم پروژه‌های خودم رو روی وب بسازم و منتشر کنم — این سایت یکی از اون‌هاست.</p>
+  </section>
+
+  <section id="interests" class="section reveal">
+    <h2 data-i18n="interestsTitle">علاقه‌ها</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="icon">🎙️</div>
+        <h3 data-i18n="interest1Title">صدا و موسیقی با هوش مصنوعی</h3>
+        <p data-i18n="interest1Text">ابزارهای تبدیل متن به صدا، تغییر صدا و ساخت موسیقی با هوش مصنوعی.</p>
+      </article>
+      <article class="card">
+        <div class="icon">₿</div>
+        <h3 data-i18n="interest2Title">کریپتو</h3>
+        <p data-i18n="interest2Text">دنبال کردن بازار ارزهای دیجیتال و صرافی‌ها.</p>
+      </article>
+      <article class="card">
+        <div class="icon">💻</div>
+        <h3 data-i18n="interest3Title">ساختن روی وب</h3>
+        <p data-i18n="interest3Text">یاد گرفتن برنامه‌نویسی با ساختن پروژه‌های واقعی و منتشر کردنشون.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="section reveal">
+    <h2 data-i18n="projectsTitle">پروژه‌ها</h2>
+    <div class="cards">
+      <article class="card project">
+        <div class="icon">🎧</div>
+        <h3 data-i18n="project1Title">استودیو صدا و موسیقی</h3>
+        <p data-i18n="project1Text">تبدیل متن به صدا، ضبط و تغییر صدا، پیانو و بیت‌ساز — همه در یک وب‌اپ، به فارسی و انگلیسی.</p>
+        <div class="links">
+          <a href="https://zaqmlp99754-prog.github.io/voice-music-studio/" target="_blank" rel="noopener" data-i18n="liveDemo">مشاهده آنلاین ←</a>
+          <a href="https://github.com/zaqmlp99754-prog/voice-music-studio" target="_blank" rel="noopener" data-i18n="sourceCode">کد منبع ←</a>
+        </div>
+      </article>
+      <article class="card project soon">
+        <div class="icon">🚀</div>
+        <h3 data-i18n="project2Title">پروژه بعدی</h3>
+        <p data-i18n="project2Text">به‌زودی... ایده بعدی در راهه.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="section reveal">
+    <h2 data-i18n="contactTitle">تماس</h2>
+    <p data-i18n="contactText">برای دیدن کارهام یا ارتباط، توی گیت‌هاب پیدام کن:</p>
+    <a class="btn primary" href="https://github.com/zaqmlp99754-prog" target="_blank" rel="noopener">github.com/zaqmlp99754-prog</a>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Zaq — <span data-i18n="footerText">ساخته‌شده با ❤️</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

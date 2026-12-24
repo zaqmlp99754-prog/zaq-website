@@ -1,0 +1,81 @@
+"use strict";
+
+const translations = {
+  fa: {
+    navAbout: "درباره من", navInterests: "علاقه‌ها", navProjects: "پروژه‌ها", navContact: "تماس",
+    hello: "سلام، من",
+    tagline: "با هوش مصنوعی صدا و موسیقی بازی می‌کنم، کریپتو رو دنبال می‌کنم و چیزهای جدید روی وب می‌سازم.",
+    seeProjects: "دیدن پروژه‌ها",
+    aboutTitle: "درباره من",
+    aboutText: "من زک هستم. عاشق ابزارهای هوش مصنوعی‌ام، مخصوصاً اون‌هایی که با صدا و موسیقی سروکار دارن. تازه شروع کردم پروژه‌های خودم رو روی وب بسازم و منتشر کنم — این سایت یکی از اون‌هاست.",
+    interestsTitle: "علاقه‌ها",
+    interest1Title: "صدا و موسیقی با هوش مصنوعی",
+    interest1Text: "ابزارهای تبدیل متن به صدا، تغییر صدا و ساخت موسیقی با هوش مصنوعی.",
+    interest2Title: "کریپتو",
+    interest2Text: "دنبال کردن بازار ارزهای دیجیتال و صرافی‌ها.",
+    interest3Title: "ساختن روی وب",
+    interest3Text: "یاد گرفتن برنامه‌نویسی با ساختن پروژه‌های واقعی و منتشر کردنشون.",
+    projectsTitle: "پروژه‌ها",
+    project1Title: "استودیو صدا و موسیقی",
+    project1Text: "تبدیل متن به صدا، ضبط و تغییر صدا، پیانو و بیت‌ساز — همه در یک وب‌اپ، به فارسی و انگلیسی.",
+    liveDemo: "مشاهده آنلاین ←", sourceCode: "کد منبع ←",
+    project2Title: "پروژه بعدی",
+    project2Text: "به‌زودی... ایده بعدی در راهه.",
+    contactTitle: "تماس",
+    contactText: "برای دیدن کارهام یا ارتباط، توی گیت‌هاب پیدام کن:",
+    footerText: "ساخته‌شده با ❤️",
+  },
+  en: {
+    navAbout: "About", navInterests: "Interests", navProjects: "Projects", navContact: "Contact",
+    hello: "Hi, I'm",
+    tagline: "I play with AI voice and music tools, follow crypto, and build new things on the web.",
+    seeProjects: "See my projects",
+    aboutTitle: "About me",
+    aboutText: "I'm Zaq. I love AI tools, especially the ones that work with voice and music. I've just started building and publishing my own projects on the web — this site is one of them.",
+    interestsTitle: "Interests",
+    interest1Title: "AI Voice & Music",
+    interest1Text: "Text-to-speech, voice changing, and AI music-making tools.",
+    interest2Title: "Crypto",
+    interest2Text: "Following the crypto market and exchanges.",
+    interest3Title: "Building on the Web",
+    interest3Text: "Learning to code by building real projects and publishing them.",
+    projectsTitle: "Projects",
+    project1Title: "Voice & Music Studio",
+    project1Text: "Text-to-speech, voice recording and effects, piano and beat maker — all in one web app, in Persian and English.",
+    liveDemo: "Live demo →", sourceCode: "Source code →",
+    project2Title: "Next project",
+    project2Text: "Coming soon... the next idea is on its way.",
+    contactTitle: "Contact",
+    contactText: "Find me on GitHub to see my work or get in touch:",
+    footerText: "Made with ❤️",
+  },
+};
+
+let lang = "fa";
+const langBtn = document.getElementById("langBtn");
+
+function setLang(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (translations[lang][key]) el.textContent = translations[lang][key];
+  });
+  langBtn.textContent = lang === "fa" ? "EN" : "فا";
+}
+
+langBtn.addEventListener("click", () => setLang(lang === "fa" ? "en" : "fa"));
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(
+  (entries) => entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add("visible");
+      observer.unobserve(e.target);
+    }
+  }),
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));

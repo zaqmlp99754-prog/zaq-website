@@ -330,3 +330,35 @@ const GOOGLE_CLIENT_ID = "776530009518-mhipl6o7k2gog9no5rl2v5q9017vao1q.apps.goo
     modal.hidden = true; renderBtn();
   });
 })();
+
+/* Login polish: tabs, eye toggle, open animation, shake on error */
+(function () {
+  const modal = document.getElementById("loginModal");
+  const card = modal.querySelector(".modal-card");
+  const nameInput = document.getElementById("loginName");
+  const tabLogin = document.getElementById("tabLogin");
+  const tabSignup = document.getElementById("tabSignup");
+  const mainBtn = document.getElementById("emailLoginBtn");
+  function setTab(signup) {
+    tabLogin.classList.toggle("active", !signup);
+    tabSignup.classList.toggle("active", signup);
+    nameInput.style.display = signup ? "" : "none";
+    mainBtn.textContent = signup ? "ساخت حساب ✨" : "ورود 🚀";
+  }
+  tabLogin.addEventListener("click", () => setTab(false));
+  tabSignup.addEventListener("click", () => setTab(true));
+  setTab(false);
+  const pass = document.getElementById("loginPass");
+  document.getElementById("eyeBtn").addEventListener("click", function () {
+    pass.type = pass.type === "password" ? "text" : "password";
+    this.textContent = pass.type === "password" ? "👁️" : "🙈";
+  });
+  new MutationObserver(() => {
+    if (!modal.hidden) requestAnimationFrame(() => modal.classList.add("open"));
+    else modal.classList.remove("open");
+  }).observe(modal, { attributes: true, attributeFilter: ["hidden"] });
+  const msg = document.getElementById("loginMsg");
+  new MutationObserver(() => {
+    if (msg.textContent) { card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); }
+  }).observe(msg, { childList: true, characterData: true, subtree: true });
+})();

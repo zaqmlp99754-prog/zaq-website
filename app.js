@@ -532,3 +532,45 @@ applyLoginTexts();
     if (auth.currentUser) auth.signOut();
   }, true);
 })();
+
+/* ===== Security hardening ===== */
+(function () {
+  if (typeof firebase === "undefined" || !firebase.apps.length) return;
+  const auth = firebase.auth();
+  const err = (m) => { const e = document.getElementById("loginError"); e.textContent = m; e.hidden = false; };
+  // Email verification gate: unverified email users stay locked
+  auth.onAuthStateChanged(async (user) => {
+    if (user && !user.emailVerified) {
+      localStorage.removeItem("siteUser");
+      document.body.classList.add("locked");
+      document.getElementById("loginModal").hidden = false;
+      err("ایمیلت رو تأیید کن؛ لینک تأیید به ایمیلت فرستاده شد. بعد از تأیید، صفحه رو رفرش کن.");
+    }
+  });
+  // Strong password + send verification on signup (capture before other handlers)
+  document.addEventListener("click", async (ev) => {
+    if (ev.target.id !== "emailLoginBtn") return;
+    const signup = document.getElementById("tabSignup").classList.contains("active");
+    if (!signup) return;
+    const pass = document.getElementById("loginPass").value;
+    if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pass)) {
+      ev.stopImmediatePropagation(); ev.preventDefault();
+      err("رمز باید حداقل ۸ کاراکتر و شامل حرف و عدد باشه.");
+      return;
+    }
+    setTimeout(async () => {
+      if (auth.currentUser && !auth.currentUser.emailVerified) {
+        try { await auth.currentUser.sendEmailVerification(); } catch {}
+      }
+    }, 1500);
+  }, true);
+  // Forgot password
+  document.getElementById("forgotPass").addEventListener("click", async () => {
+    const email = document.getElementById("loginEmail").value.trim();
+    if (!email) { err("اول ایمیلت رو وارد کن، بعد روی «رمز رو فراموش کردم» بزن."); return; }
+    try {
+      await auth.sendPasswordResetEmail(email);
+      err("ایمیل بازیابی رمز فرستاده شد؛ صندوق ورودی رو چک کن.");
+    } catch (e) { err("خطا: " + e.message); }
+  });
+})();

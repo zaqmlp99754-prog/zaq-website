@@ -312,3 +312,5 @@ img.login-logo { object-fit: cover; }
 /* Login gate */
 body.locked main, body.locked footer { filter: blur(14px); pointer-events: none; user-select: none; }
 body.locked header nav { pointer-events: none; opacity: .5; }
+
+.link-btn{background:none;border:none;color:#fff;opacity:.85;cursor:pointer;text-decoration:underline;font-size:.85rem}

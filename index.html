@@ -19,7 +19,7 @@
   </script>
   <meta name="description" content="Personal website of Alireza Alaeian — AI voice & music, crypto, and building things on the web.">
 <link rel="icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5WoopQK2SEJilxTqXFaKArjMUmKkxSUOAXGUUpFJWbQxRSikFPHWtIITFUVteGLVJdSiluED28bfMG6E+n6VkxIXcKoJYnAA711upImi6XDBHgzgjcfV+rfgOle9lmFjJuvU+GGr8+y+ZdJJvmlsjE8SaWdJ1ee1HMYO+Jv7yHkH/AD6VkkV387afqWkxajqsc8kNqvlqIThmBPAJPoc1yWrCwdxLpUd1HD0ZJyGKH2YYzn6Cs8wwcaM24vR6r0MZTjze7sZdNNPPWmGvGmi0Ap461GKeDRBgzW0LEdz9pbH7rlc/3u35da1Z5LW+vIIirzTthFDNhQT1OBz+dc99oKQrHFxjkn3pLS4e3uY5k+8hzX0VLMKVGlHDpXV7t/1vYiTlytI7y51G08JSm2t7fz7zaC6uxEa55wR3+lc74i8VajrltFa3X2eK0ifzEgt4hGobGMnHXj1rodR1Hwv4lCXeqSXVhqWwLLJCoZZcDAJU9/cH8K5rU5tFtEaPR0uLmU8fabnAC/7qDv7mox9WdRt8y5OlmtvzPKw0YuSlOD9p1bWi9Htb01MFutMNOJphrwJs9hBSg0lFZJjHg0uajzS5rRTFYk3U0mm5pM03UCwpNJRRWTYz/9k=">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <canvas id="particles"></canvas>
@@ -67,7 +67,22 @@
     </div>
   </section>
 
-  <section id="about" class="section reveal">
+      <section id="music" class="section reveal">
+      <h2>🎵 موسیقی آرامش‌بخش</h2>
+      <div class="player">
+        <div class="player-cover"><div class="cover-sun"></div><div class="cover-moon"></div></div>
+        <h3>Relaxing Ambient</h3>
+        <p class="player-artist">Alireza Alaeian</p>
+        <div class="wave" id="wave"></div>
+        <div class="player-time"><span id="curTime">00:00</span><span>∞</span></div>
+        <div class="player-controls">
+          <button type="button" class="player-side" aria-label="اشتراک">⬆</button>
+          <button type="button" id="playBtn" class="play-btn" aria-label="پخش">▶</button>
+          <button type="button" class="player-side" aria-label="افزودن">＋</button>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="section reveal">
     <h2 data-i18n="aboutTitle">درباره من</h2>
     <p data-i18n="aboutText">من زک هستم. عاشق ابزارهای هوش مصنوعی‌ام، مخصوصاً اون‌هایی که با صدا و موسیقی سروکار دارن. تازه شروع کردم پروژه‌های خودم رو روی وب بسازم و منتشر کنم — این سایت یکی از اون‌هاست.</p>
   </section>
@@ -182,6 +197,6 @@
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>

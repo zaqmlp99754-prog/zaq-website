@@ -692,3 +692,30 @@ document.addEventListener("click", (ev) => {
   document.addEventListener("pointerdown", kick, { once: true });
   document.addEventListener("keydown", kick, { once: true });
 })();
+
+/* ===== Music player UI ===== */
+(function () {
+  const wave = document.getElementById("wave");
+  if (!wave) return;
+  for (let i = 0; i < 56; i++) {
+    const s = document.createElement("span");
+    s.style.height = (8 + Math.abs(Math.sin(i * 0.55)) * 42 + Math.random() * 8) + "px";
+    s.style.animationDelay = (i * 0.045) + "s";
+    wave.appendChild(s);
+  }
+  const playBtn = document.getElementById("playBtn");
+  const player = document.querySelector(".player");
+  const cur = document.getElementById("curTime");
+  let sec = 0, tick = null, on = false;
+  playBtn.addEventListener("click", () => {
+    document.getElementById("musicBtn").click();
+    on = !on;
+    playBtn.textContent = on ? "⏸" : "▶";
+    player.classList.toggle("playing", on);
+    clearInterval(tick);
+    if (on) tick = setInterval(() => {
+      sec++;
+      cur.textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+    }, 1000);
+  });
+})();

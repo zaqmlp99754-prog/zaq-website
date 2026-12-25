@@ -320,3 +320,21 @@ body.locked header nav { pointer-events: none; opacity: .5; }
  font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #musicBtn.playing{animation:pulseGlow 2s infinite}
 @keyframes pulseGlow{50%{box-shadow:0 0 28px rgba(168,85,247,.9)}}
+
+.player{max-width:430px;margin:0 auto;padding:2rem 1.6rem;border-radius:28px;text-align:center;color:#fff;
+ background:linear-gradient(180deg,#7f1d3a,#a4133c 45%,#590d22);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.player-cover{position:relative;width:230px;height:230px;margin:0 auto 1.4rem;background:#3b0a2a;overflow:hidden;border-radius:6px}
+.cover-sun{position:absolute;left:50%;top:16%;width:210px;height:210px;transform:translateX(-50%);border-radius:50%;background:#ff3355}
+.cover-moon{position:absolute;left:50%;bottom:-58px;width:130px;height:130px;transform:translateX(-50%);border-radius:50%;background:#3b0a2a}
+.player h3{font-size:1.7rem;margin:.2rem 0}
+.player-artist{opacity:.75;margin:0 0 1.2rem}
+.wave{display:flex;align-items:center;gap:2px;height:56px;justify-content:center}
+.wave span{flex:1;background:rgba(255,255,255,.55);border-radius:2px;min-height:4px;transition:height .3s}
+.player.playing .wave span{animation:waveDance 1s ease-in-out infinite alternate}
+@keyframes waveDance{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.player-time{display:flex;justify-content:space-between;opacity:.85;font-size:.9rem;margin:.4rem 0 1rem}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:2.4rem}
+.play-btn{width:84px;height:84px;border-radius:50%;border:none;cursor:pointer;font-size:30px;color:#fff;
+ background:rgba(255,255,255,.28);backdrop-filter:blur(6px);transition:transform .2s}
+.play-btn:hover{transform:scale(1.07)}
+.player-side{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;opacity:.9}

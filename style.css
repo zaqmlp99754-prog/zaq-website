@@ -314,3 +314,9 @@ body.locked main, body.locked footer { filter: blur(14px); pointer-events: none;
 body.locked header nav { pointer-events: none; opacity: .5; }
 
 .link-btn{background:none;border:none;color:#fff;opacity:.85;cursor:pointer;text-decoration:underline;font-size:.85rem}
+
+#musicBtn{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;width:52px;height:52px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.35);background:rgba(124,58,237,.55);backdrop-filter:blur(8px);
+ font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#musicBtn.playing{animation:pulseGlow 2s infinite}
+@keyframes pulseGlow{50%{box-shadow:0 0 28px rgba(168,85,247,.9)}}

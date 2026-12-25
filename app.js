@@ -634,3 +634,61 @@ document.addEventListener("click", (ev) => {
     } catch (e) { show("Error: " + e.message); }
   });
 })();
+
+/* ===== Relaxing ambient music (infinite loop, generated) ===== */
+(function () {
+  let ctx = null, master = null, timer = null, playing = false;
+  const chords = [
+    [261.63, 329.63, 392.00, 493.88], // Cmaj7
+    [220.00, 261.63, 329.63, 392.00], // Am7
+    [174.61, 220.00, 261.63, 329.63], // Fmaj7
+    [196.00, 246.94, 293.66, 392.00], // G
+  ];
+  let step = 0;
+  function pad(freq, t, dur) {
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    o2.type = "triangle"; o2.frequency.value = freq * 2;
+    const g2 = ctx.createGain(); g2.gain.value = 0.12;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.055, t + 2.2);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+    o.start(t); o2.start(t); o.stop(t + dur); o2.stop(t + dur);
+  }
+  function playChord() {
+    const t = ctx.currentTime + 0.1;
+    chords[step % chords.length].forEach((f) => pad(f, t, 9));
+    step++;
+  }
+  function start() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0.9;
+      const delay = ctx.createDelay(); delay.delayTime.value = 0.45;
+      const fb = ctx.createGain(); fb.gain.value = 0.35;
+      master.connect(ctx.destination);
+      master.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(ctx.destination);
+    }
+    ctx.resume();
+    playChord();
+    timer = setInterval(playChord, 7000);
+    playing = true;
+    document.getElementById("musicBtn").classList.add("playing");
+    document.getElementById("musicBtn").textContent = "🎶";
+  }
+  function stop() {
+    clearInterval(timer); if (ctx) ctx.suspend();
+    playing = false;
+    document.getElementById("musicBtn").classList.remove("playing");
+    document.getElementById("musicBtn").textContent = "🎵";
+  }
+  document.getElementById("musicBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    playing ? stop() : start();
+  });
+  // Browsers block sound before interaction: start on first tap/click anywhere
+  const kick = () => { if (!playing) start(); };
+  document.addEventListener("pointerdown", kick, { once: true });
+  document.addEventListener("keydown", kick, { once: true });
+})();

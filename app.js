@@ -702,7 +702,8 @@ document.addEventListener("click", (ev) => {
   }
   const tracks = [
     { title: "City of Lights", src: window.AMBIENT_MUSIC },
-    { title: "Relaxing Piano", src: window.PIANO_MUSIC }
+    { title: "Relaxing Piano", src: window.PIANO_MUSIC },
+    { title: "Stop the Clock (English)", src: window.ENGLISH_MUSIC, lyrics: "Train ride through the city night\nBlurred in the glass, every shadow holds a memory\nEmpty seat, riding solo\nFeelings I keep hidden, quiet in the street\nEchoes of your voice, waves of light passing\nSearching for tomorrow tonight\n\nLet's dance tonight, just wait to stop the clock\nMoment is forever, like a record spinning round\nDon't ever stop, City of Lights\n\nEven when the sun comes up\nI won't forget the time\nThe neon streets tonight\nI won't forget the time" }
   ];
   const playBtn = document.getElementById("playBtn");
   const player = document.querySelector(".player");
@@ -719,6 +720,8 @@ document.addEventListener("click", (ev) => {
     if (titleEl) titleEl.textContent = tracks[i].title;
     document.querySelectorAll(".track").forEach((b,j)=>b.classList.toggle("active", j===i));
     cur.textContent = "00:00"; dur.textContent = "--:--";
+    const ly = document.getElementById("lyrics");
+    if (ly) { ly.hidden = !tracks[i].lyrics; ly.textContent = tracks[i].lyrics || ""; }
     playBtn.textContent = "▶"; player.classList.remove("playing");
     if (autoplay) audio.play().catch(()=>{});
   }

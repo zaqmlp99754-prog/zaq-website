@@ -438,7 +438,7 @@ const loginTexts = {
   ja:{title:"ログイン",sub:"続けるにはログインしてください",login:"ログイン",signup:"新規登録",name:"ユーザー名",email:"メールアドレス",pass:"パスワード",phone:"電話番号",btn:"ログイン",btnSignup:"アカウント作成",or:"またはメールで"},
 };
 function applyLoginTexts() {
-  const t = loginTexts[lang] || loginTexts.fa;
+  const t = loginTexts.en;
   document.getElementById("loginTitle").textContent = t.title;
   document.querySelector("#loginModal .hint").textContent = t.sub;
   document.getElementById("tabLogin").textContent = t.login;
@@ -521,7 +521,7 @@ applyLoginTexts();
   // Firebase Google button replaces GIS button
   const gWrap = document.getElementById("googleBtn");
   if (gWrap) {
-    gWrap.innerHTML = '<button type="button" id="fbGoogle" class="modal-btn" style="background:#fff;color:#333;width:100%">G&nbsp;&nbsp;ادامه با Google</button>';
+    gWrap.innerHTML = '<button type="button" id="fbGoogle" class="modal-btn" style="background:#fff;color:#333;width:100%">G&nbsp;&nbsp;Continue with Google</button>';
     document.getElementById("fbGoogle").addEventListener("click", async () => {
       try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
       catch (e) { err("ورود با گوگل انجام نشد: " + e.message); }

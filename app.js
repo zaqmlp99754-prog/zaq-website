@@ -4,6 +4,7 @@ const translations = {
   fa: {
     navAbout: "درباره من", navInterests: "علاقه‌ها", navProjects: "پروژه‌ها", navCrypto: "کریپتو", navClock: "ساعت جهانی",
     clockTitle: "ساعت جهانی", clockText: "ساعت زنده‌ی ژاپن، آمریکا و ایران — هر ثانیه به‌روز می‌شه.",
+    navGallery: "گالری", galleryTitle: "گالری عکس",
     clockJapan: "ژاپن (توکیو)", clockAmerica: "آمریکا (نیویورک)", clockIran: "ایران (تهران)", navContact: "تماس",
     rolePrefix: "من یک", statProjects: "پروژه آنلاین", statLangs: "دوزبانه", statOnline: "آنلاین",
     cryptoTitle: "قیمت لحظه‌ای کریپتو", cryptoText: "قیمت‌ها زنده از بازار جهانی گرفته می‌شن و هر ثانیه به‌روز می‌شن.",
@@ -32,6 +33,7 @@ const translations = {
   en: {
     navAbout: "About", navInterests: "Interests", navProjects: "Projects", navCrypto: "Crypto", navClock: "World Clock",
     clockTitle: "World Clock", clockText: "Live time in Japan, America and Iran — updated every second.",
+    navGallery: "Gallery", galleryTitle: "Photo Gallery",
     clockJapan: "Japan (Tokyo)", clockAmerica: "America (New York)", clockIran: "Iran (Tehran)", navContact: "Contact",
     rolePrefix: "I am a", statProjects: "live projects", statLangs: "bilingual", statOnline: "online",
     cryptoTitle: "Live Crypto Prices", cryptoText: "Prices are fetched live from the global market and refresh every second.",

@@ -614,3 +614,23 @@ document.addEventListener("click", (ev) => {
     catch (e) { err("Wrong code: " + e.message); }
   });
 })();
+
+/* Forgot password (robust) */
+(function () {
+  const btn = document.getElementById("forgotPass");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    const email = document.getElementById("loginEmail").value.trim();
+    const show = (m) => {
+      ["loginError", "loginMsg"].forEach((id) => {
+        const e = document.getElementById(id);
+        if (e) { e.textContent = m; e.hidden = false; }
+      });
+    };
+    if (!email) { show("Enter your email first, then tap Forgot password."); return; }
+    try {
+      await firebase.auth().sendPasswordResetEmail(email);
+      show("Password reset email sent. Check your inbox.");
+    } catch (e) { show("Error: " + e.message); }
+  });
+})();

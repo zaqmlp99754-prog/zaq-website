@@ -273,3 +273,54 @@ setInterval(updateClocks, 1000);
     card.addEventListener("pointerleave", () => { card.style.transform = ""; });
   });
 })();
+
+/* ===== Login: Google (needs Client ID) + email (local) ===== */
+const GOOGLE_CLIENT_ID = ""; // <-- Google OAuth Client ID goes here
+(function () {
+  const modal = document.getElementById("loginModal");
+  const btn = document.getElementById("loginBtn");
+  const msg = document.getElementById("loginMsg");
+  function currentUser() { try { return JSON.parse(localStorage.getItem("siteUser")); } catch { return null; } }
+  function renderBtn() {
+    const u = currentUser();
+    btn.textContent = u ? ("👤 " + (u.name || u.email) + " · خروج") : "ورود";
+  }
+  renderBtn();
+  btn.addEventListener("click", () => {
+    if (currentUser()) { localStorage.removeItem("siteUser"); renderBtn(); return; }
+    modal.hidden = false;
+    if (GOOGLE_CLIENT_ID && window.google && google.accounts) {
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: (res) => {
+          const payload = JSON.parse(atob(res.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+          localStorage.setItem("siteUser", JSON.stringify({ name: payload.name, email: payload.email, via: "google" }));
+          modal.hidden = true; renderBtn();
+        }
+      });
+      google.accounts.id.renderButton(document.getElementById("googleBtn"),
+        { theme: "filled_black", size: "large", text: "continue_with", locale: "fa" });
+    } else {
+      document.getElementById("googleHint").textContent =
+        "ورود با گوگل به‌زودی فعال می‌شه؛ فعلاً با ایمیل وارد شو.";
+    }
+  });
+  document.getElementById("loginClose").addEventListener("click", () => { modal.hidden = true; });
+  modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
+  document.getElementById("emailLoginBtn").addEventListener("click", () => {
+    const name = document.getElementById("loginName").value.trim();
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("loginPass").value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "یه ایمیل درست وارد کن."; return; }
+    if (pass.length < 6) { msg.textContent = "رمز عبور باید حداقل ۶ حرف باشه."; return; }
+    const users = JSON.parse(localStorage.getItem("siteUsers") || "{}");
+    if (users[email]) {
+      if (users[email].pass !== pass) { msg.textContent = "رمز عبور اشتباهه."; return; }
+    } else {
+      users[email] = { name: name || email.split("@")[0], pass };
+      localStorage.setItem("siteUsers", JSON.stringify(users));
+    }
+    localStorage.setItem("siteUser", JSON.stringify({ name: users[email].name, email, via: "email" }));
+    modal.hidden = true; renderBtn();
+  });
+})();

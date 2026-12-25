@@ -273,3 +273,36 @@ header, main, footer { position: relative; z-index: 1; }
 .lang-select { background:rgba(255,255,255,.08); color:var(--text); border:1px solid var(--border);
   border-radius:99px; padding:.45rem .8rem; font-weight:700; cursor:pointer; }
 .lang-select option { color:#111; }
+
+/* ===== Login like reference: swirl glass ===== */
+.modal {
+  background:
+    radial-gradient(600px 420px at 38% 18%, rgba(255,64,200,.75), transparent 62%),
+    radial-gradient(560px 480px at 68% 62%, rgba(0,170,255,.80), transparent 62%),
+    radial-gradient(500px 500px at 50% 95%, rgba(150,0,255,.65), transparent 65%),
+    linear-gradient(135deg, #3b1d8f, #120a4d 55%, #001a66);
+}
+.modal::before, .modal::after {
+  content:""; position:absolute; width:150px; height:130px; pointer-events:none;
+  background:rgba(255,255,255,.10);
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  animation:hexFloat 7s ease-in-out infinite alternate;
+}
+.modal::before { top:22%; inset-inline-start:16%; }
+.modal::after { bottom:14%; inset-inline-end:14%; width:200px; height:175px; animation-delay:-3s; }
+@keyframes hexFloat { to { transform:translateY(-26px) rotate(8deg); } }
+.modal-card {
+  background:rgba(190,180,255,.22) !important;
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.35) !important;
+  box-shadow:0 30px 70px rgba(0,0,60,.55);
+}
+.modal-card h2 { font-size:2.2rem; margin:.2rem 0 .4rem; color:#fff; letter-spacing:.5px; }
+.modal-card input {
+  background:rgba(255,255,255,.20); border:1px solid rgba(255,255,255,.18);
+  color:#fff; border-radius:8px; padding:.85rem 1rem;
+}
+.modal-card input::placeholder { color:rgba(255,255,255,.85); }
+.modal-btn { border-radius:8px; background:rgba(255,255,255,.28); backdrop-filter:blur(6px); }
+.modal-btn:hover { background:rgba(255,255,255,.42); }
+.login-tabs { background:rgba(255,255,255,.16); }

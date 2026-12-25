@@ -472,3 +472,63 @@ applyLoginTexts();
   checkGate();
   setInterval(checkGate, 800);
 })();
+
+/* ===== Firebase Auth (real accounts) ===== */
+(function () {
+  if (typeof firebase === "undefined") return;
+  firebase.initializeApp({
+    apiKey: "AIzaSyA9qmbiAYAC5XQTqes0EU1BYSv5ayq8tnU",
+    authDomain: "zaq-website-59582.firebaseapp.com",
+    projectId: "zaq-website-59582",
+    storageBucket: "zaq-website-59582.firebasestorage.app",
+    messagingSenderId: "200141606319",
+    appId: "1:200141606319:web:b1ae8857fa167b3ded735a",
+  });
+  const auth = firebase.auth();
+  const err = (m) => { const e = document.getElementById("loginError"); e.textContent = m; e.hidden = false; };
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      localStorage.setItem("siteUser", JSON.stringify({
+        name: user.displayName || user.email.split("@")[0], email: user.email, via: "firebase",
+      }));
+      document.getElementById("loginModal").hidden = true;
+      const b = document.getElementById("loginBtn");
+      b.textContent = "👋 " + (user.displayName || user.email.split("@")[0]);
+    }
+  });
+  // Intercept email login/signup before the old local handler
+  document.addEventListener("click", async (ev) => {
+    if (ev.target.id !== "emailLoginBtn") return;
+    ev.stopPropagation(); ev.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim();
+    const pass = document.getElementById("loginPass").value;
+    const name = document.getElementById("loginName").value.trim();
+    const signup = document.getElementById("tabSignup").classList.contains("active");
+    if (!email || pass.length < 6) { err("ایمیل و رمز حداقل ۶ کاراکتری وارد کن."); return; }
+    try {
+      if (signup) {
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        if (name) await cred.user.updateProfile({ displayName: name });
+      } else {
+        await auth.signInWithEmailAndPassword(email, pass);
+      }
+    } catch (e) {
+      err(e.code === "auth/email-already-in-use" ? "این ایمیل قبلاً ثبت‌نام کرده، وارد شو." :
+          e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" ? "ایمیل یا رمز اشتباهه." :
+          "خطا: " + e.message);
+    }
+  }, true);
+  // Firebase Google button replaces GIS button
+  const gWrap = document.getElementById("googleBtn");
+  if (gWrap) {
+    gWrap.innerHTML = '<button type="button" id="fbGoogle" class="modal-btn" style="background:#fff;color:#333;width:100%">G&nbsp;&nbsp;ادامه با Google</button>';
+    document.getElementById("fbGoogle").addEventListener("click", async () => {
+      try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
+      catch (e) { err("ورود با گوگل انجام نشد: " + e.message); }
+    });
+  }
+  // Logout also signs out of Firebase
+  document.getElementById("loginBtn").addEventListener("click", () => {
+    if (auth.currentUser) auth.signOut();
+  }, true);
+})();

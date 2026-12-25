@@ -308,3 +308,7 @@ header, main, footer { position: relative; z-index: 1; }
 .login-tabs { background:rgba(255,255,255,.16); }
 
 img.login-logo { object-fit: cover; }
+
+/* Login gate */
+body.locked main, body.locked footer { filter: blur(14px); pointer-events: none; user-select: none; }
+body.locked header nav { pointer-events: none; opacity: .5; }

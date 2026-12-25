@@ -457,3 +457,18 @@ document.getElementById("langSelect").addEventListener("change", applyLoginTexts
 document.getElementById("tabLogin").addEventListener("click", applyLoginTexts);
 document.getElementById("tabSignup").addEventListener("click", applyLoginTexts);
 applyLoginTexts();
+
+/* Gate: content visible only after login */
+(function () {
+  function checkGate() {
+    let u = null;
+    try { u = JSON.parse(localStorage.getItem("siteUser")); } catch {}
+    document.body.classList.toggle("locked", !u);
+    if (!u) {
+      const modal = document.getElementById("loginModal");
+      if (modal.hidden) document.getElementById("loginBtn").click();
+    }
+  }
+  checkGate();
+  setInterval(checkGate, 800);
+})();

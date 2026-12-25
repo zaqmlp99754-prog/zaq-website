@@ -168,6 +168,12 @@
       <div class="pass-wrap"><input id="loginPass" type="password" placeholder="رمز عبور" autocomplete="current-password"><button id="eyeBtn" type="button" aria-label="نمایش رمز">👁️</button></div>
       <input id="loginPhone" type="tel" placeholder="شماره تلفن" autocomplete="tel">
       <button id="emailLoginBtn" class="btn btn-primary modal-btn">ورود / ثبت‌نام با ایمیل</button>
+            <div class="g-recaptcha" data-sitekey="6LdKvVAuAAAAAAikejjjz7N7uJNbuxvDL22Vr1Ca"></div>
+      <button id="sendCodeBtn" type="button" class="modal-btn">📱 Send code to phone</button>
+      <input id="smsCode" type="text" inputmode="numeric" placeholder="SMS code" hidden>
+      <button id="verifyCodeBtn" type="button" class="modal-btn" hidden>Verify code</button>
+      <button id="forgotPass" type="button" class="link-btn">Forgot password?</button>
+      <p class="hint" id="loginError" hidden></p>
       <p class="hint" id="loginMsg"></p>
     </div>
   </div>
@@ -175,6 +181,6 @@
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

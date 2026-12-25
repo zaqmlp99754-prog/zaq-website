@@ -384,3 +384,13 @@ img,canvas,video{max-width:100%}
   #toTop{bottom:16px;inset-inline-end:16px}
   footer{padding:28px 16px 90px}
 }
+
+/* Login card always fully reachable */
+.modal{overflow-y:auto;padding:20px 12px;align-items:flex-start}
+.modal-card{margin:auto;max-height:none}
+@media (max-height:820px){
+  .modal-card{padding:1.2rem 1.4rem}
+  .login-logo{width:52px;height:52px}
+  .modal-card h2{font-size:1.7rem}
+  .modal-card input{padding:.62rem .9rem;margin:.28rem 0}
+}

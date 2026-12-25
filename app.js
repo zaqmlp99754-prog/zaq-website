@@ -708,7 +708,6 @@ document.addEventListener("click", (ev) => {
   const cur = document.getElementById("curTime");
   let sec = 0, tick = null, on = false;
   playBtn.addEventListener("click", () => {
-    document.getElementById("musicBtn").click();
     on = !on;
     playBtn.textContent = on ? "⏸" : "▶";
     player.classList.toggle("playing", on);

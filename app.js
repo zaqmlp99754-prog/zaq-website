@@ -174,7 +174,19 @@ async function loadCrypto() {
         (lang === "fa" ? " تومان" : " Toman");
       ok = true;
     }
-  } catch (e) { /* keep previous Toman price */ }
+  } catch (e) { /* try CoinPaprika TMN below */ }
+  if (!document.getElementById("price-tether-toman").textContent) {
+    try {
+      const data = await fetchJson("https://api.coinpaprika.com/v1/tickers/tmn-toman");
+      const usdPerToman = data.quotes.USD.price;
+      if (usdPerToman > 0) {
+        const toman = Math.round(1 / usdPerToman);
+        document.getElementById("price-tether-toman").textContent =
+          toman.toLocaleString(lang === "fa" ? "fa-IR" : "en-US") +
+          (lang === "fa" ? " تومان" : " Toman");
+      }
+    } catch (e) { /* keep previous Toman price */ }
+  }
   document.getElementById("cryptoUpdated").textContent = ok
     ? (lang === "fa" ? "آخرین به‌روزرسانی: " : "Last updated: ") +
       new Date().toLocaleTimeString(lang === "fa" ? "fa-IR" : "en-US")

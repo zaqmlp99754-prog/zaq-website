@@ -18,6 +18,7 @@
     <a href="#interests" data-i18n="navInterests">علاقه‌ها</a>
     <a href="#projects" data-i18n="navProjects">پروژه‌ها</a>
     <a href="#crypto" data-i18n="navCrypto">کریپتو</a>
+    <a href="#clock" data-i18n="navClock">ساعت جهانی</a>
     <a href="#contact" data-i18n="navContact">تماس</a>
     <button id="langBtn" type="button">EN</button>
   </nav>
@@ -96,6 +97,16 @@
       <article class="card coin"><div class="icon">₮</div><h3>Tether</h3><p class="price" id="price-tether">…</p><p class="price-toman" id="price-tether-toman"></p><p class="change" id="change-tether"></p></article>
     </div>
     <p class="hint" id="cryptoUpdated"></p>
+  </section>
+
+  <section id="clock" class="section reveal">
+    <h2 data-i18n="clockTitle">ساعت جهانی</h2>
+    <p data-i18n="clockText">ساعت زنده‌ی ژاپن، آمریکا و ایران — هر ثانیه به‌روز می‌شه.</p>
+    <div class="cards">
+      <article class="card coin"><div class="icon">🇯🇵</div><h3 data-i18n="clockJapan">ژاپن (توکیو)</h3><p class="price clock-time" id="clock-japan">…</p><p class="hint clock-date" id="date-japan"></p></article>
+      <article class="card coin"><div class="icon">🇺🇸</div><h3 data-i18n="clockAmerica">آمریکا (نیویورک)</h3><p class="price clock-time" id="clock-america">…</p><p class="hint clock-date" id="date-america"></p></article>
+      <article class="card coin"><div class="icon">🇮🇷</div><h3 data-i18n="clockIran">ایران (تهران)</h3><p class="price clock-time" id="clock-iran">…</p><p class="hint clock-date" id="date-iran"></p></article>
+    </div>
   </section>
 
   <section id="contact" class="section reveal">

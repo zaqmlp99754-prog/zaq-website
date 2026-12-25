@@ -2,7 +2,9 @@
 
 const translations = {
   fa: {
-    navAbout: "درباره من", navInterests: "علاقه‌ها", navProjects: "پروژه‌ها", navCrypto: "کریپتو", navContact: "تماس",
+    navAbout: "درباره من", navInterests: "علاقه‌ها", navProjects: "پروژه‌ها", navCrypto: "کریپتو", navClock: "ساعت جهانی",
+    clockTitle: "ساعت جهانی", clockText: "ساعت زنده‌ی ژاپن، آمریکا و ایران — هر ثانیه به‌روز می‌شه.",
+    clockJapan: "ژاپن (توکیو)", clockAmerica: "آمریکا (نیویورک)", clockIran: "ایران (تهران)", navContact: "تماس",
     rolePrefix: "من یک", statProjects: "پروژه آنلاین", statLangs: "دوزبانه", statOnline: "آنلاین",
     cryptoTitle: "قیمت لحظه‌ای کریپتو", cryptoText: "قیمت‌ها زنده از بازار جهانی گرفته می‌شن و هر ثانیه به‌روز می‌شن.",
     hello: "سلام، من",
@@ -28,7 +30,9 @@ const translations = {
     footerText: "ساخته‌شده با ❤️",
   },
   en: {
-    navAbout: "About", navInterests: "Interests", navProjects: "Projects", navCrypto: "Crypto", navContact: "Contact",
+    navAbout: "About", navInterests: "Interests", navProjects: "Projects", navCrypto: "Crypto", navClock: "World Clock",
+    clockTitle: "World Clock", clockText: "Live time in Japan, America and Iran — updated every second.",
+    clockJapan: "Japan (Tokyo)", clockAmerica: "America (New York)", clockIran: "Iran (Tehran)", navContact: "Contact",
     rolePrefix: "I am a", statProjects: "live projects", statLangs: "bilingual", statOnline: "online",
     cryptoTitle: "Live Crypto Prices", cryptoText: "Prices are fetched live from the global market and refresh every second.",
     hello: "Hi, I'm",
@@ -103,20 +107,30 @@ function typeTick() {
 }
 typeTick();
 
-/* Live crypto prices (CoinGecko public API, no key needed) */
+/* Live crypto prices with fallbacks (CoinGecko -> Kraken -> Coinbase) */
+let cryptoBusy = false;
+function showPrice(id, price, change) {
+  document.getElementById("price-" + id).textContent =
+    "$" + price.toLocaleString("en-US", { maximumFractionDigits: price < 10 ? 4 : 0 });
+  if (typeof change === "number" && isFinite(change)) {
+    const changeEl = document.getElementById("change-" + id);
+    changeEl.textContent = (change >= 0 ? "▲ " : "▼ ") + change.toFixed(2) + "% (24h)";
+    changeEl.className = "change " + (change >= 0 ? "up" : "down");
+  }
+}
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("bad response " + res.status);
+  return res.json();
+}
 async function loadCrypto() {
+  if (cryptoBusy) return;
+  cryptoBusy = true;
+  let ok = false;
   try {
-    const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd,irr&include_24hr_change=true");
-    if (!res.ok) throw new Error("bad response");
-    const data = await res.json();
+    const data = await fetchJson("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd,irr&include_24hr_change=true");
     for (const id of ["bitcoin", "ethereum", "tether"]) {
-      const price = data[id].usd;
-      const change = data[id].usd_24h_change;
-      document.getElementById("price-" + id).textContent =
-        "$" + price.toLocaleString("en-US", { maximumFractionDigits: price < 10 ? 4 : 0 });
-      const changeEl = document.getElementById("change-" + id);
-      changeEl.textContent = (change >= 0 ? "▲ " : "▼ ") + change.toFixed(2) + "% (24h)";
-      changeEl.className = "change " + (change >= 0 ? "up" : "down");
+      showPrice(id, data[id].usd, data[id].usd_24h_change);
     }
     if (data.tether && data.tether.irr) {
       const toman = Math.round(data.tether.irr / 10);
@@ -124,13 +138,66 @@ async function loadCrypto() {
         toman.toLocaleString(lang === "fa" ? "fa-IR" : "en-US") +
         (lang === "fa" ? " تومان" : " Toman");
     }
-    document.getElementById("cryptoUpdated").textContent =
-      (lang === "fa" ? "آخرین به‌روزرسانی: " : "Last updated: ") +
-      new Date().toLocaleTimeString(lang === "fa" ? "fa-IR" : "en-US");
-  } catch (e) {
-    document.getElementById("cryptoUpdated").textContent =
-      lang === "fa" ? "قیمت‌ها فعلاً در دسترس نیستن." : "Prices are unavailable right now.";
+    ok = true;
+  } catch (e) { /* fall through to Kraken */ }
+  if (!ok) {
+    try {
+      const data = await fetchJson("https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD,USDTUSD");
+      const pairs = { bitcoin: "XXBTZUSD", ethereum: "XETHZUSD", tether: "USDTZUSD" };
+      for (const [id, pair] of Object.entries(pairs)) {
+        const t = data.result[pair];
+        const price = parseFloat(t.c[0]);
+        const open = parseFloat(t.o);
+        showPrice(id, price, ((price - open) / open) * 100);
+      }
+      ok = true;
+    } catch (e) { /* fall through to Coinbase */ }
   }
+  if (!ok) {
+    try {
+      const symbols = { bitcoin: "BTC", ethereum: "ETH", tether: "USDT" };
+      for (const [id, sym] of Object.entries(symbols)) {
+        const data = await fetchJson("https://api.coinbase.com/v2/prices/" + sym + "-USD/spot");
+        showPrice(id, parseFloat(data.data.amount), null);
+      }
+      ok = true;
+    } catch (e) { /* keep last shown prices */ }
+  }
+  /* USDT in Toman from Nobitex (Iranian exchange), if reachable */
+  try {
+    const data = await fetchJson("https://api.nobitex.ir/market/stats?srcCurrency=usdt&dstCurrency=rls");
+    const latestRial = parseFloat(data.stats["usdt-rls"].latest);
+    if (latestRial > 0) {
+      const toman = Math.round(latestRial / 10);
+      document.getElementById("price-tether-toman").textContent =
+        toman.toLocaleString(lang === "fa" ? "fa-IR" : "en-US") +
+        (lang === "fa" ? " تومان" : " Toman");
+      ok = true;
+    }
+  } catch (e) { /* keep previous Toman price */ }
+  document.getElementById("cryptoUpdated").textContent = ok
+    ? (lang === "fa" ? "آخرین به‌روزرسانی: " : "Last updated: ") +
+      new Date().toLocaleTimeString(lang === "fa" ? "fa-IR" : "en-US")
+    : (lang === "fa" ? "قیمت‌ها فعلاً در دسترس نیستن." : "Prices are unavailable right now.");
+  cryptoBusy = false;
 }
 loadCrypto();
-setInterval(loadCrypto, 3600000); // refresh every second
+setInterval(loadCrypto, 1000); // refresh every second
+
+/* World clock: Japan, America (New York), Iran */
+const clockZones = [
+  ["japan", "Asia/Tokyo"],
+  ["america", "America/New_York"],
+  ["iran", "Asia/Tehran"],
+];
+function updateClocks() {
+  const locale = lang === "fa" ? "fa-IR" : "en-US";
+  for (const [id, timeZone] of clockZones) {
+    document.getElementById("clock-" + id).textContent =
+      new Intl.DateTimeFormat(locale, { timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
+    document.getElementById("date-" + id).textContent =
+      new Intl.DateTimeFormat(locale, { timeZone, weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  }
+}
+updateClocks();
+setInterval(updateClocks, 1000);

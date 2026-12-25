@@ -649,9 +649,9 @@ document.addEventListener("click", (ev) => {
     const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
     o.type = "sine"; o.frequency.value = freq;
     o2.type = "triangle"; o2.frequency.value = freq * 2;
-    const g2 = ctx.createGain(); g2.gain.value = 0.12;
+    const g2 = ctx.createGain(); g2.gain.value = 0.35;
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.055, t + 2.2);
+    g.gain.linearRampToValueAtTime(0.22, t + 1.2);
     g.gain.linearRampToValueAtTime(0, t + dur);
     o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
     o.start(t); o2.start(t); o.stop(t + dur); o2.stop(t + dur);

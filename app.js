@@ -574,3 +574,15 @@ applyLoginTexts();
     } catch (e) { err("خطا: " + e.message); }
   });
 })();
+
+/* reCAPTCHA required on signup */
+document.addEventListener("click", (ev) => {
+  if (ev.target.id !== "emailLoginBtn") return;
+  const signup = document.getElementById("tabSignup").classList.contains("active");
+  if (!signup) return;
+  if (typeof grecaptcha !== "undefined" && !grecaptcha.getResponse()) {
+    ev.stopImmediatePropagation(); ev.preventDefault();
+    const e = document.getElementById("loginError");
+    e.textContent = "اول تیک «من ربات نیستم» رو بزن."; e.hidden = false;
+  }
+}, true);

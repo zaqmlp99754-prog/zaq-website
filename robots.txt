@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zaqmlp99754-prog.github.io/zaq-website/sitemap.xml

@@ -275,7 +275,7 @@ setInterval(updateClocks, 1000);
 })();
 
 /* ===== Login: Google (needs Client ID) + email (local) ===== */
-const GOOGLE_CLIENT_ID = ""; // <-- Google OAuth Client ID goes here
+const GOOGLE_CLIENT_ID = "776530009518-mhipl6o7k2gog9no5rl2v5q9017vao1q.apps.googleusercontent.com"; // <-- Google OAuth Client ID goes here
 (function () {
   const modal = document.getElementById("loginModal");
   const btn = document.getElementById("loginBtn");

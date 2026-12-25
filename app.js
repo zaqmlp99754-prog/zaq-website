@@ -719,3 +719,14 @@ document.addEventListener("click", (ev) => {
     }, 1000);
   });
 })();
+
+/* Player plays generated royalty-free track */
+(function () {
+  const btn = document.getElementById("playBtn");
+  if (!btn || !window.AMBIENT_MUSIC) return;
+  const audio = new Audio(window.AMBIENT_MUSIC);
+  audio.loop = true; audio.volume = 0.9;
+  btn.addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
+  });
+})();

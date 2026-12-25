@@ -92,3 +92,41 @@ footer {
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* --- Redesign additions --- */
+.avatar {
+  width: 92px; height: 92px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 2.6rem; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 12px 40px rgba(124,92,255,.45);
+  margin-bottom: 22px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.role { font-size: 1.35rem; color: var(--text); margin: 0 0 14px; min-height: 2em; }
+.role #typed { color: var(--accent-2); font-weight: 700; }
+.cursor { color: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.stats { display: flex; gap: 16px; flex-wrap: wrap; margin: 30px 0 6px; }
+.stat {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 12px 20px; text-align: center;
+}
+.stat strong { display: block; font-size: 1.3rem; }
+.stat span { color: var(--muted); font-size: .85rem; }
+.coin .price { font-size: 1.45rem; font-weight: 800; color: var(--text); direction: ltr; }
+.coin .change { font-size: .92rem; direction: ltr; }
+.change.up { color: #2ee6a8; }
+.change.down { color: #ff7a90; }
+.hint { color: var(--muted); font-size: .85rem; }
+.card { position: relative; overflow: hidden; }
+.card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: 0; transition: opacity .2s ease;
+}
+.card:hover::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .avatar, .cursor { animation: none; }
+}

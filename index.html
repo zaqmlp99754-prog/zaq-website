@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zaq</title>
+<title>Ali — Zaq</title>
 <meta name="description" content="Personal website of Zaq — AI voice & music, crypto, and building things on the web.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,11 +12,12 @@
 <div class="glow glow-2"></div>
 
 <header class="nav">
-  <a class="logo" href="#">Zaq<span>.</span></a>
+  <a class="logo" href="#">Ali<span>.</span></a>
   <nav>
     <a href="#about" data-i18n="navAbout">درباره من</a>
     <a href="#interests" data-i18n="navInterests">علاقه‌ها</a>
     <a href="#projects" data-i18n="navProjects">پروژه‌ها</a>
+    <a href="#crypto" data-i18n="navCrypto">کریپتو</a>
     <a href="#contact" data-i18n="navContact">تماس</a>
     <button id="langBtn" type="button">EN</button>
   </nav>
@@ -24,9 +25,16 @@
 
 <main>
   <section class="hero">
-    <p class="hello" data-i18n="hello">سلام</p>
-    <h1>Ali<h1>
-    <p class="tagline" data-i18n="tagline">.</p>
+    <div class="avatar" aria-hidden="true">A</div>
+    <p class="hello" data-i18n="hello">سلام، من</p>
+    <h1>Ali</h1>
+    <p class="role"><span data-i18n="rolePrefix">من یک</span> <span id="typed"></span><span class="cursor">|</span></p>
+    <p class="tagline" data-i18n="tagline">با هوش مصنوعی صدا و موسیقی بازی می‌کنم، کریپتو رو دنبال می‌کنم و چیزهای جدید روی وب می‌سازم.</p>
+    <div class="stats">
+      <div class="stat"><strong>2</strong><span data-i18n="statProjects">پروژه آنلاین</span></div>
+      <div class="stat"><strong>FA / EN</strong><span data-i18n="statLangs">دوزبانه</span></div>
+      <div class="stat"><strong>24/7</strong><span data-i18n="statOnline">آنلاین</span></div>
+    </div>
     <div class="hero-actions">
       <a class="btn primary" href="#projects" data-i18n="seeProjects">دیدن پروژه‌ها</a>
       <a class="btn" href="https://github.com/zaqmlp99754-prog" target="_blank" rel="noopener">GitHub</a>
@@ -35,7 +43,7 @@
 
   <section id="about" class="section reveal">
     <h2 data-i18n="aboutTitle">درباره من</h2>
-    <p data-i18n="aboutText">من ali.</p>
+    <p data-i18n="aboutText">من زک هستم. عاشق ابزارهای هوش مصنوعی‌ام، مخصوصاً اون‌هایی که با صدا و موسیقی سروکار دارن. تازه شروع کردم پروژه‌های خودم رو روی وب بسازم و منتشر کنم — این سایت یکی از اون‌هاست.</p>
   </section>
 
   <section id="interests" class="section reveal">
@@ -54,7 +62,7 @@
       <article class="card">
         <div class="icon">💻</div>
         <h3 data-i18n="interest3Title">ساختن روی وب</h3>
-        <p data-i18n="interest3Text">.</p>
+        <p data-i18n="interest3Text">یاد گرفتن برنامه‌نویسی با ساختن پروژه‌های واقعی و منتشر کردنشون.</p>
       </article>
     </div>
   </section>
@@ -79,6 +87,17 @@
     </div>
   </section>
 
+  <section id="crypto" class="section reveal">
+    <h2 data-i18n="cryptoTitle">قیمت لحظه‌ای کریپتو</h2>
+    <p data-i18n="cryptoText">قیمت‌ها زنده از بازار جهانی گرفته می‌شن و هر دقیقه به‌روز می‌شن.</p>
+    <div class="cards" id="cryptoCards">
+      <article class="card coin"><div class="icon">₿</div><h3>Bitcoin</h3><p class="price" id="price-bitcoin">…</p><p class="change" id="change-bitcoin"></p></article>
+      <article class="card coin"><div class="icon">Ξ</div><h3>Ethereum</h3><p class="price" id="price-ethereum">…</p><p class="change" id="change-ethereum"></p></article>
+      <article class="card coin"><div class="icon">₮</div><h3>Tether</h3><p class="price" id="price-tether">…</p><p class="change" id="change-tether"></p></article>
+    </div>
+    <p class="hint" id="cryptoUpdated"></p>
+  </section>
+
   <section id="contact" class="section reveal">
     <h2 data-i18n="contactTitle">تماس</h2>
     <p data-i18n="contactText">برای دیدن کارهام یا ارتباط، توی گیت‌هاب پیدام کن:</p>
@@ -87,7 +106,7 @@
 </main>
 
 <footer>
-  <p>© <span id="year"></span> Zaq — <span data-i18n="footerText">ساخته‌شده با ❤️</span></p>
+  <p>© <span id="year"></span> Ali — <span data-i18n="footerText">ساخته‌شده با ❤️</span></p>
 </footer>
 
 <script src="app.js"></script>

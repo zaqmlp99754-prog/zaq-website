@@ -2,12 +2,14 @@
 
 const translations = {
   fa: {
-    navAbout: "درباره من", navInterests: "علاقه‌ها", navProjects: "پروژه‌ها", navContact: "تماس",
+    navAbout: "درباره من", navInterests: "علاقه‌ها", navProjects: "پروژه‌ها", navCrypto: "کریپتو", navContact: "تماس",
+    rolePrefix: "من یک", statProjects: "پروژه آنلاین", statLangs: "دوزبانه", statOnline: "آنلاین",
+    cryptoTitle: "قیمت لحظه‌ای کریپتو", cryptoText: "قیمت‌ها زنده از بازار جهانی گرفته می‌شن و هر دقیقه به‌روز می‌شن.",
     hello: "سلام، من",
     tagline: "با هوش مصنوعی صدا و موسیقی بازی می‌کنم، کریپتو رو دنبال می‌کنم و چیزهای جدید روی وب می‌سازم.",
     seeProjects: "دیدن پروژه‌ها",
     aboutTitle: "درباره من",
-    aboutText: "من زک هستم. عاشق ابزارهای هوش مصنوعی‌ام، مخصوصاً اون‌هایی که با صدا و موسیقی سروکار دارن. تازه شروع کردم پروژه‌های خودم رو روی وب بسازم و منتشر کنم — این سایت یکی از اون‌هاست.",
+    aboutText: "من علی هستم. عاشق ابزارهای هوش مصنوعی‌ام، مخصوصاً اون‌هایی که با صدا و موسیقی سروکار دارن. تازه شروع کردم پروژه‌های خودم رو روی وب بسازم و منتشر کنم — این سایت یکی از اون‌هاست.",
     interestsTitle: "علاقه‌ها",
     interest1Title: "صدا و موسیقی با هوش مصنوعی",
     interest1Text: "ابزارهای تبدیل متن به صدا، تغییر صدا و ساخت موسیقی با هوش مصنوعی.",
@@ -26,12 +28,14 @@ const translations = {
     footerText: "ساخته‌شده با ❤️",
   },
   en: {
-    navAbout: "About", navInterests: "Interests", navProjects: "Projects", navContact: "Contact",
+    navAbout: "About", navInterests: "Interests", navProjects: "Projects", navCrypto: "Crypto", navContact: "Contact",
+    rolePrefix: "I am a", statProjects: "live projects", statLangs: "bilingual", statOnline: "online",
+    cryptoTitle: "Live Crypto Prices", cryptoText: "Prices are fetched live from the global market and refresh every minute.",
     hello: "Hi, I'm",
     tagline: "I play with AI voice and music tools, follow crypto, and build new things on the web.",
     seeProjects: "See my projects",
     aboutTitle: "About me",
-    aboutText: "I'm Zaq. I love AI tools, especially the ones that work with voice and music. I've just started building and publishing my own projects on the web — this site is one of them.",
+    aboutText: "I'm Ali. I love AI tools, especially the ones that work with voice and music. I've just started building and publishing my own projects on the web — this site is one of them.",
     interestsTitle: "Interests",
     interest1Title: "AI Voice & Music",
     interest1Text: "Text-to-speech, voice changing, and AI music-making tools.",
@@ -79,3 +83,48 @@ const observer = new IntersectionObserver(
   { threshold: 0.12 }
 );
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+
+/* Typing roles */
+const roles = {
+  fa: ["سازنده وب", "علاقه‌مند به هوش مصنوعی صدا", "دنبال‌کننده کریپتو", "سازنده موسیقی"],
+  en: ["web builder", "AI voice enthusiast", "crypto follower", "music maker"],
+};
+let roleIndex = 0, charIndex = 0, deleting = false;
+const typedEl = document.getElementById("typed");
+function typeTick() {
+  const word = roles[lang][roleIndex % roles[lang].length];
+  charIndex += deleting ? -1 : 1;
+  typedEl.textContent = word.slice(0, charIndex);
+  let delay = deleting ? 45 : 95;
+  if (!deleting && charIndex === word.length) { delay = 1500; deleting = true; }
+  else if (deleting && charIndex === 0) { deleting = false; roleIndex++; delay = 350; }
+  setTimeout(typeTick, delay);
+}
+typeTick();
+
+/* Live crypto prices (CoinGecko public API, no key needed) */
+async function loadCrypto() {
+  try {
+    const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd&include_24hr_change=true");
+    if (!res.ok) throw new Error("bad response");
+    const data = await res.json();
+    for (const id of ["bitcoin", "ethereum", "tether"]) {
+      const price = data[id].usd;
+      const change = data[id].usd_24h_change;
+      document.getElementById("price-" + id).textContent =
+        "$" + price.toLocaleString("en-US", { maximumFractionDigits: price < 10 ? 4 : 0 });
+      const changeEl = document.getElementById("change-" + id);
+      changeEl.textContent = (change >= 0 ? "▲ " : "▼ ") + change.toFixed(2) + "% (24h)";
+      changeEl.className = "change " + (change >= 0 ? "up" : "down");
+    }
+    document.getElementById("cryptoUpdated").textContent =
+      (lang === "fa" ? "آخرین به‌روزرسانی: " : "Last updated: ") +
+      new Date().toLocaleTimeString(lang === "fa" ? "fa-IR" : "en-US");
+  } catch (e) {
+    document.getElementById("cryptoUpdated").textContent =
+      lang === "fa" ? "قیمت‌ها فعلاً در دسترس نیستن." : "Prices are unavailable right now.";
+  }
+}
+loadCrypto();
+setInterval(loadCrypto, 60000);

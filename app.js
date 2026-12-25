@@ -4,7 +4,7 @@ const translations = {
   fa: {
     navAbout: "درباره من", navInterests: "علاقه‌ها", navProjects: "پروژه‌ها", navCrypto: "کریپتو", navContact: "تماس",
     rolePrefix: "من یک", statProjects: "پروژه آنلاین", statLangs: "دوزبانه", statOnline: "آنلاین",
-    cryptoTitle: "قیمت لحظه‌ای کریپتو", cryptoText: "قیمت‌ها زنده از بازار جهانی گرفته می‌شن و هر دقیقه به‌روز می‌شن.",
+    cryptoTitle: "قیمت لحظه‌ای کریپتو", cryptoText: "قیمت‌ها زنده از بازار جهانی گرفته می‌شن و هر ساعت به‌روز می‌شن.",
     hello: "سلام، من",
     tagline: "با هوش مصنوعی صدا و موسیقی بازی می‌کنم، کریپتو رو دنبال می‌کنم و چیزهای جدید روی وب می‌سازم.",
     seeProjects: "دیدن پروژه‌ها",
@@ -30,7 +30,7 @@ const translations = {
   en: {
     navAbout: "About", navInterests: "Interests", navProjects: "Projects", navCrypto: "Crypto", navContact: "Contact",
     rolePrefix: "I am a", statProjects: "live projects", statLangs: "bilingual", statOnline: "online",
-    cryptoTitle: "Live Crypto Prices", cryptoText: "Prices are fetched live from the global market and refresh every minute.",
+    cryptoTitle: "Live Crypto Prices", cryptoText: "Prices are fetched live from the global market and refresh every hour.",
     hello: "Hi, I'm",
     tagline: "I play with AI voice and music tools, follow crypto, and build new things on the web.",
     seeProjects: "See my projects",
@@ -106,7 +106,7 @@ typeTick();
 /* Live crypto prices (CoinGecko public API, no key needed) */
 async function loadCrypto() {
   try {
-    const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd&include_24hr_change=true");
+    const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether&vs_currencies=usd,irr&include_24hr_change=true");
     if (!res.ok) throw new Error("bad response");
     const data = await res.json();
     for (const id of ["bitcoin", "ethereum", "tether"]) {
@@ -118,6 +118,12 @@ async function loadCrypto() {
       changeEl.textContent = (change >= 0 ? "▲ " : "▼ ") + change.toFixed(2) + "% (24h)";
       changeEl.className = "change " + (change >= 0 ? "up" : "down");
     }
+    if (data.tether && data.tether.irr) {
+      const toman = Math.round(data.tether.irr / 10);
+      document.getElementById("price-tether-toman").textContent =
+        toman.toLocaleString(lang === "fa" ? "fa-IR" : "en-US") +
+        (lang === "fa" ? " تومان" : " Toman");
+    }
     document.getElementById("cryptoUpdated").textContent =
       (lang === "fa" ? "آخرین به‌روزرسانی: " : "Last updated: ") +
       new Date().toLocaleTimeString(lang === "fa" ? "fa-IR" : "en-US");
@@ -127,4 +133,4 @@ async function loadCrypto() {
   }
 }
 loadCrypto();
-setInterval(loadCrypto, 60000);
+setInterval(loadCrypto, 3600000); // refresh every hour

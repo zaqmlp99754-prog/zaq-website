@@ -130,3 +130,4 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .avatar, .cursor { animation: none; }
 }
+.coin .price-toman { font-size: 1.05rem; font-weight: 700; color: var(--accent-2); }

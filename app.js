@@ -215,3 +215,61 @@ function updateClocks() {
 }
 updateClocks();
 setInterval(updateClocks, 1000);
+
+/* ===== Beauty pack: particles, cursor glow, tilt, progress, to-top ===== */
+(function () {
+  const canvas = document.getElementById("particles");
+  const ctx = canvas.getContext("2d");
+  let W, H, dots = [];
+  function resize() {
+    W = canvas.width = innerWidth; H = canvas.height = innerHeight;
+    const n = Math.min(90, Math.floor(W * H / 16000));
+    dots = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 2 + .6,
+      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+      c: ["124,92,255", "0,212,255", "255,92,168"][Math.floor(Math.random() * 3)]
+    }));
+  }
+  resize(); addEventListener("resize", resize);
+  (function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(" + d.c + ",.75)"; ctx.fill();
+    }
+    for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
+      const a = dots[i], b = dots[j], dx = a.x - b.x, dy = a.y - b.y, dist = dx * dx + dy * dy;
+      if (dist < 12000) {
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = "rgba(124,92,255," + (0.14 * (1 - dist / 12000)) + ")"; ctx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  const glow = document.getElementById("cursorGlow");
+  addEventListener("pointermove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
+
+  const bar = document.getElementById("progressBar");
+  const toTop = document.getElementById("toTop");
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    toTop.classList.toggle("show", scrollY > 500);
+  }, { passive: true });
+  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = "perspective(700px) rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 10) + "deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+})();

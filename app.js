@@ -289,6 +289,14 @@ const GOOGLE_CLIENT_ID = "776530009518-mhipl6o7k2gog9no5rl2v5q9017vao1q.apps.goo
   btn.addEventListener("click", () => {
     if (currentUser()) { localStorage.removeItem("siteUser"); renderBtn(); return; }
     modal.hidden = false;
+    let tries = 0;
+    const waitGoogle = setInterval(() => {
+      tries++;
+      if (window.google && google.accounts) { clearInterval(waitGoogle); initGoogle(); }
+      else if (tries > 20) { clearInterval(waitGoogle);
+        document.getElementById("googleHint").textContent = "دکمه‌ی گوگل لود نشد؛ اینترنت یا فیلترشکن رو چک کن و دوباره تلاش کن."; }
+    }, 300);
+    function initGoogle() {
     if (GOOGLE_CLIENT_ID && window.google && google.accounts) {
       google.accounts.id.initialize({
         client_id: GOOGLE_CLIENT_ID,
@@ -300,9 +308,7 @@ const GOOGLE_CLIENT_ID = "776530009518-mhipl6o7k2gog9no5rl2v5q9017vao1q.apps.goo
       });
       google.accounts.id.renderButton(document.getElementById("googleBtn"),
         { theme: "filled_black", size: "large", text: "continue_with", locale: "fa" });
-    } else {
-      document.getElementById("googleHint").textContent =
-        "ورود با گوگل به‌زودی فعال می‌شه؛ فعلاً با ایمیل وارد شو.";
+    }
     }
   });
   document.getElementById("loginClose").addEventListener("click", () => { modal.hidden = true; });

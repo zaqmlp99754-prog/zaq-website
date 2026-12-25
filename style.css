@@ -344,3 +344,43 @@ body.locked header nav { pointer-events: none; opacity: .5; }
 .track.active{background:rgba(255,255,255,.32);border-color:#fff;font-weight:700}
 
 .lyrics{background:rgba(0,0,0,.35);color:#fff;border-radius:12px;padding:14px;margin:12px 0;white-space:pre-line;text-align:center;line-height:1.9;font-size:.95rem;max-height:220px;overflow-y:auto}
+
+/* ===== Responsive: PC / tablet / phone ===== */
+html,body{overflow-x:hidden}
+img,canvas,video{max-width:100%}
+*{box-sizing:border-box}
+@media (min-width:1024px){
+  main{max-width:1120px;padding:0 40px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .section h2{font-size:2.2rem}
+  .player{max-width:520px}
+}
+@media (max-width:1023px) and (min-width:641px){
+  main{max-width:760px;padding:0 28px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  main{padding:0 16px}
+  .nav{flex-wrap:wrap;gap:8px;padding:12px 16px}
+  .nav nav{display:flex;flex-wrap:wrap;gap:10px}
+  .nav nav a{font-size:.88rem;padding:6px 2px}
+  .hero{padding:48px 0 36px;text-align:center}
+  .hero h1{font-size:clamp(2.4rem,13vw,3.6rem)}
+  .tagline,.role{font-size:1.05rem;margin-inline:auto}
+  .avatar{width:84px;height:84px;margin-inline:auto}
+  .stats{flex-wrap:wrap;justify-content:center;gap:10px}
+  .stat{flex:1 1 28%;min-width:96px}
+  .cards{grid-template-columns:1fr}
+  .section{padding:36px 0}
+  .section h2{font-size:1.55rem}
+  .gallery{grid-template-columns:1fr}
+  .gallery img{width:100%}
+  .player{padding:1.4rem 1rem;border-radius:22px}
+  .player-cover{width:min(230px,72vw);height:min(230px,72vw)}
+  .play-btn{width:72px;height:72px}
+  .modal-card{width:min(94vw,380px);padding:1.6rem 1.1rem;max-height:92dvh;overflow-y:auto}
+  button,.track{min-height:44px}
+  #musicBtn{bottom:16px;inset-inline-start:16px}
+  #toTop{bottom:16px;inset-inline-end:16px}
+  footer{padding:28px 16px 90px}
+}

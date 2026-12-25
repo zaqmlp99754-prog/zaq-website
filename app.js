@@ -431,11 +431,11 @@ const GOOGLE_CLIENT_ID = "776530009518-mhipl6o7k2gog9no5rl2v5q9017vao1q.apps.goo
 
 /* Localized login texts */
 const loginTexts = {
-  fa:{title:"ورود",sub:"برای ادامه وارد حسابت شو",login:"ورود",signup:"ثبت‌نام",name:"نام کاربری",email:"ایمیل",pass:"رمز عبور",phone:"شماره تلفن",btn:"ورود",btnSignup:"ساخت حساب"},
-  en:{title:"Login",sub:"Sign in to continue",login:"Login",signup:"Sign up",name:"User Name",email:"Email",pass:"Password",phone:"Phone Number",btn:"Login",btnSignup:"Create account"},
-  zh:{title:"登录",sub:"登录以继续",login:"登录",signup:"注册",name:"用户名",email:"电子邮箱",pass:"密码",phone:"电话号码",btn:"登录",btnSignup:"创建账户"},
-  ko:{title:"로그인",sub:"계속하려면 로그인하세요",login:"로그인",signup:"회원가입",name:"사용자 이름",email:"이메일",pass:"비밀번호",phone:"전화번호",btn:"로그인",btnSignup:"계정 만들기"},
-  ja:{title:"ログイン",sub:"続けるにはログインしてください",login:"ログイン",signup:"新規登録",name:"ユーザー名",email:"メールアドレス",pass:"パスワード",phone:"電話番号",btn:"ログイン",btnSignup:"アカウント作成"},
+  fa:{title:"ورود",sub:"برای ادامه وارد حسابت شو",login:"ورود",signup:"ثبت‌نام",name:"نام کاربری",email:"ایمیل",pass:"رمز عبور",phone:"شماره تلفن",btn:"ورود",btnSignup:"ساخت حساب",or:"یا با ایمیل"},
+  en:{title:"Login",sub:"Sign in to continue",login:"Login",signup:"Sign up",name:"User Name",email:"Email",pass:"Password",phone:"Phone Number",btn:"Login",btnSignup:"Create account",or:"or with email"},
+  zh:{title:"登录",sub:"登录以继续",login:"登录",signup:"注册",name:"用户名",email:"电子邮箱",pass:"密码",phone:"电话号码",btn:"登录",btnSignup:"创建账户",or:"或使用邮箱"},
+  ko:{title:"로그인",sub:"계속하려면 로그인하세요",login:"로그인",signup:"회원가입",name:"사용자 이름",email:"이메일",pass:"비밀번호",phone:"전화번호",btn:"로그인",btnSignup:"계정 만들기",or:"또는 이메일로"},
+  ja:{title:"ログイン",sub:"続けるにはログインしてください",login:"ログイン",signup:"新規登録",name:"ユーザー名",email:"メールアドレス",pass:"パスワード",phone:"電話番号",btn:"ログイン",btnSignup:"アカウント作成",or:"またはメールで"},
 };
 function applyLoginTexts() {
   const t = loginTexts[lang] || loginTexts.fa;
@@ -447,6 +447,7 @@ function applyLoginTexts() {
   document.getElementById("loginEmail").placeholder = t.email;
   document.getElementById("loginPass").placeholder = t.pass;
   document.getElementById("loginPhone").placeholder = t.phone;
+  document.querySelector("#loginModal .divider span").textContent = t.or;
   const signup = document.getElementById("tabSignup").classList.contains("active");
   document.getElementById("emailLoginBtn").textContent = signup ? t.btnSignup : t.btn;
   const u = (() => { try { return JSON.parse(localStorage.getItem("siteUser")); } catch { return null; } })();

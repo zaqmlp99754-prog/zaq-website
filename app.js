@@ -688,9 +688,6 @@ document.addEventListener("click", (ev) => {
     playing ? stop() : start();
   });
   // Browsers block sound before interaction: start on first tap/click anywhere
-  const kick = () => { if (!playing) start(); };
-  document.addEventListener("pointerdown", kick, { once: true });
-  document.addEventListener("keydown", kick, { once: true });
 })();
 
 /* ===== Music player UI ===== */

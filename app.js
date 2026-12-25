@@ -4,7 +4,7 @@ const translations = {
   fa: {
     navAbout: "درباره من", navInterests: "علاقه‌ها", navProjects: "پروژه‌ها", navCrypto: "کریپتو", navContact: "تماس",
     rolePrefix: "من یک", statProjects: "پروژه آنلاین", statLangs: "دوزبانه", statOnline: "آنلاین",
-    cryptoTitle: "قیمت لحظه‌ای کریپتو", cryptoText: "قیمت‌ها زنده از بازار جهانی گرفته می‌شن و هر ساعت به‌روز می‌شن.",
+    cryptoTitle: "قیمت لحظه‌ای کریپتو", cryptoText: "قیمت‌ها زنده از بازار جهانی گرفته می‌شن و هر ثانیه به‌روز می‌شن.",
     hello: "سلام، من",
     tagline: "با هوش مصنوعی صدا و موسیقی بازی می‌کنم، کریپتو رو دنبال می‌کنم و چیزهای جدید روی وب می‌سازم.",
     seeProjects: "دیدن پروژه‌ها",
@@ -30,7 +30,7 @@ const translations = {
   en: {
     navAbout: "About", navInterests: "Interests", navProjects: "Projects", navCrypto: "Crypto", navContact: "Contact",
     rolePrefix: "I am a", statProjects: "live projects", statLangs: "bilingual", statOnline: "online",
-    cryptoTitle: "Live Crypto Prices", cryptoText: "Prices are fetched live from the global market and refresh every hour.",
+    cryptoTitle: "Live Crypto Prices", cryptoText: "Prices are fetched live from the global market and refresh every second.",
     hello: "Hi, I'm",
     tagline: "I play with AI voice and music tools, follow crypto, and build new things on the web.",
     seeProjects: "See my projects",
@@ -133,4 +133,4 @@ async function loadCrypto() {
   }
 }
 loadCrypto();
-setInterval(loadCrypto, 3600000); // refresh every hour
+setInterval(loadCrypto, 3600000); // refresh every second

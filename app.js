@@ -586,3 +586,31 @@ document.addEventListener("click", (ev) => {
     e.textContent = "اول تیک «من ربات نیستم» رو بزن."; e.hidden = false;
   }
 }, true);
+
+/* ===== Phone OTP login ===== */
+(function () {
+  if (typeof firebase === "undefined" || !firebase.apps.length) return;
+  const auth = firebase.auth();
+  const err = (m) => { const e = document.getElementById("loginError"); e.textContent = m; e.hidden = false; };
+  let confirmation = null;
+  document.getElementById("sendCodeBtn").addEventListener("click", async () => {
+    let phone = document.getElementById("loginPhone").value.trim().replace(/[\s-]/g, "");
+    if (phone.startsWith("0")) phone = "+98" + phone.slice(1);
+    if (!phone.startsWith("+")) { err("Enter phone with country code, e.g. +98912..."); return; }
+    try {
+      if (!window._recaptchaVerifier) {
+        window._recaptchaVerifier = new firebase.auth.RecaptchaVerifier("sendCodeBtn", { size: "invisible" });
+      }
+      confirmation = await auth.signInWithPhoneNumber(phone, window._recaptchaVerifier);
+      document.getElementById("smsCode").hidden = false;
+      document.getElementById("verifyCodeBtn").hidden = false;
+      err("Code sent by SMS. Enter it below.");
+    } catch (e) { err("SMS failed: " + e.message); }
+  });
+  document.getElementById("verifyCodeBtn").addEventListener("click", async () => {
+    const code = document.getElementById("smsCode").value.trim();
+    if (!confirmation || !code) { err("Enter the SMS code."); return; }
+    try { await confirmation.confirm(code); }
+    catch (e) { err("Wrong code: " + e.message); }
+  });
+})();

@@ -270,3 +270,6 @@ header, main, footer { position: relative; z-index: 1; }
 .avatar-photo { object-fit: cover; border-radius: 50%; background:#fff; }
 
 .avatar-photo { object-position: center 30%; }
+.lang-select { background:rgba(255,255,255,.08); color:var(--text); border:1px solid var(--border);
+  border-radius:99px; padding:.45rem .8rem; font-weight:700; cursor:pointer; }
+.lang-select option { color:#111; }

@@ -61,21 +61,84 @@ const translations = {
   },
 };
 
+
+translations.zh = {
+  navAbout:"关于我", navInterests:"兴趣", navProjects:"项目", navCrypto:"加密货币", navClock:"世界时钟",
+  clockTitle:"世界时钟", clockText:"日本、美国和伊朗的实时时间——每秒更新。",
+  navGallery:"相册", galleryTitle:"照片相册",
+  clockJapan:"日本（东京）", clockAmerica:"美国（纽约）", clockIran:"伊朗（德黑兰）", navContact:"联系",
+  rolePrefix:"我是一名", statProjects:"在线项目", statLangs:"五种语言", statOnline:"在线",
+  cryptoTitle:"加密货币实时价格", cryptoText:"价格实时来自全球市场，每秒更新。",
+  hello:"你好，我是", tagline:"我玩 AI 语音和音乐工具，关注加密货币，并在网上创造新东西。",
+  seeProjects:"查看项目", aboutTitle:"关于我",
+  aboutText:"我是阿里雷扎·阿拉埃扬。我热爱 AI 工具，尤其是与语音和音乐有关的工具。我刚开始在网上构建和发布自己的项目——这个网站就是其中之一。",
+  interestsTitle:"兴趣", interest1Title:"AI 语音与音乐", interest1Text:"文字转语音、变声和 AI 音乐制作工具。",
+  interest2Title:"加密货币", interest2Text:"关注加密货币市场和交易所。",
+  interest3Title:"网络开发", interest3Text:"通过构建真实项目并发布它们来学习编程。",
+  projectsTitle:"项目", project1Title:"语音与音乐工作室",
+  project1Text:"文字转语音、录音与音效、钢琴和节拍制作——都在一个网络应用里，有波斯语和英语版本。",
+  liveDemo:"在线查看 ←", sourceCode:"源代码 ←", project2Title:"下一个项目", project2Text:"敬请期待……下一个想法正在路上。",
+  contactTitle:"联系", contactText:"在 GitHub 上找到我，查看我的作品或与我联系：", footerText:"用 ❤️ 制作",
+};
+translations.ko = {
+  navAbout:"소개", navInterests:"관심사", navProjects:"프로젝트", navCrypto:"암호화폐", navClock:"세계 시간",
+  clockTitle:"세계 시간", clockText:"일본, 미국, 이란의 실시간 시간 — 매초 업데이트됩니다.",
+  navGallery:"갤러리", galleryTitle:"사진 갤러리",
+  clockJapan:"일본 (도쿄)", clockAmerica:"미국 (뉴욕)", clockIran:"이란 (테헤란)", navContact:"연락처",
+  rolePrefix:"저는", statProjects:"온라인 프로젝트", statLangs:"5개 언어", statOnline:"온라인",
+  cryptoTitle:"암호화폐 실시간 가격", cryptoText:"가격은 글로벌 시장에서 실시간으로 가져오며 매초 업데이트됩니다.",
+  hello:"안녕하세요, 저는", tagline:"AI 음성·음악 도구를 즐기고, 암호화폐를 팔로우하며, 웹에서 새로운 것을 만듭니다.",
+  seeProjects:"프로젝트 보기", aboutTitle:"소개",
+  aboutText:"저는 알리레자 알라에이안입니다. 음성과 음악 관련 AI 도구를 특히 좋아합니다. 웹에서 제 프로젝트를 만들고 공개하기 시작했습니다 — 이 사이트가 그중 하나입니다.",
+  interestsTitle:"관심사", interest1Title:"AI 음성 & 음악", interest1Text:"텍스트 음성 변환, 음성 변조, AI 음악 제작 도구.",
+  interest2Title:"암호화폐", interest2Text:"암호화폐 시장과 거래소를 팔로우합니다.",
+  interest3Title:"웹 개발", interest3Text:"실제 프로젝트를 만들고 공개하며 프로그래밍을 배웁니다.",
+  projectsTitle:"프로젝트", project1Title:"음성 & 음악 스튜디오",
+  project1Text:"텍스트 음성 변환, 녹음과 효과, 피아노와 비트 메이커 — 하나의 웹 앱에 페르시아어와 영어로.",
+  liveDemo:"라이브 보기 ←", sourceCode:"소스 코드 ←", project2Title:"다음 프로젝트", project2Text:"곧 공개됩니다... 다음 아이디어가 오고 있어요.",
+  contactTitle:"연락처", contactText:"GitHub에서 제 작업을 보거나 연락하세요:", footerText:"❤️ 로 만들었습니다",
+};
+translations.ja = {
+  navAbout:"自己紹介", navInterests:"興味", navProjects:"プロジェクト", navCrypto:"暗号資産", navClock:"世界時計",
+  clockTitle:"世界時計", clockText:"日本、アメリカ、イランの現在時刻 — 毎秒更新されます。",
+  navGallery:"ギャラリー", galleryTitle:"フォトギャラリー",
+  clockJapan:"日本（東京）", clockAmerica:"アメリカ（ニューヨーク）", clockIran:"イラン（テヘラン）", navContact:"連絡先",
+  rolePrefix:"私は", statProjects:"公開プロジェクト", statLangs:"5言語", statOnline:"オンライン",
+  cryptoTitle:"暗号資産リアルタイム価格", cryptoText:"価格は世界市場からリアルタイムで取得し、毎秒更新されます。",
+  hello:"こんにちは、私は", tagline:"AI音声・音楽ツールで遊び、暗号資産を追い、ウェブで新しいものを作っています。",
+  seeProjects:"プロジェクトを見る", aboutTitle:"自己紹介",
+  aboutText:"アリレザ・アラエイアンです。音声と音楽に関わるAIツールが大好きです。ウェブで自分のプロジェクトを作って公開し始めたばかりで、このサイトもその一つです。",
+  interestsTitle:"興味", interest1Title:"AI音声＆音楽", interest1Text:"テキスト読み上げ、ボイスチェンジ、AI音楽制作ツール。",
+  interest2Title:"暗号資産", interest2Text:"暗号資産市場と取引所をフォローしています。",
+  interest3Title:"ウェブ開発", interest3Text:"実際のプロジェクトを作って公開しながらプログラミングを学んでいます。",
+  projectsTitle:"プロジェクト", project1Title:"音声＆音楽スタジオ",
+  project1Text:"テキスト読み上げ、録音とエフェクト、ピアノとビートメーカー — すべて1つのウェブアプリで、ペルシャ語と英語対応。",
+  liveDemo:"オンラインで見る ←", sourceCode:"ソースコード ←", project2Title:"次のプロジェクト", project2Text:"近日公開…次のアイデアが進行中です。",
+  contactTitle:"連絡先", contactText:"GitHubで作品を見たり連絡したりしてください：", footerText:"❤️ で作りました",
+};
+const heroNames = {
+  fa: "علیرضا علاییان", en: "Alireza Alaeian",
+  zh: "阿里雷扎·阿拉埃扬", ko: "알리레자 알라에이안", ja: "アリレザ・アラエイアン",
+};
+
 let lang = "fa";
-const langBtn = document.getElementById("langBtn");
+const langSelect = document.getElementById("langSelect");
 
 function setLang(next) {
   lang = next;
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  document.getElementById("heroName").textContent = heroNames[lang];
+  document.title = heroNames[lang] + " | علیرضا علاییان";
+  langSelect.value = lang;
+  roleIndex = 0; charIndex = 0; deleting = false;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     if (translations[lang][key]) el.textContent = translations[lang][key];
   });
-  langBtn.textContent = lang === "fa" ? "EN" : "فا";
 }
 
-langBtn.addEventListener("click", () => setLang(lang === "fa" ? "en" : "fa"));
+langSelect.addEventListener("change", () => setLang(langSelect.value));
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -95,6 +158,9 @@ document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 const roles = {
   fa: ["سازنده وب", "علاقه‌مند به هوش مصنوعی صدا", "دنبال‌کننده کریپتو", "سازنده موسیقی"],
   en: ["web builder", "AI voice enthusiast", "crypto follower", "music maker"],
+  zh: ["网络开发者", "AI 语音爱好者", "加密货币关注者", "音乐制作者"],
+  ko: ["웹 개발자", "AI 음성 애호가", "암호화폐 팔로워", "음악 메이커"],
+  ja: ["ウェブ開発者", "AI音声愛好家", "暗号資産フォロワー", "音楽メーカー"],
 };
 let roleIndex = 0, charIndex = 0, deleting = false;
 const typedEl = document.getElementById("typed");
@@ -205,7 +271,7 @@ const clockZones = [
   ["iran", "Asia/Tehran"],
 ];
 function updateClocks() {
-  const locale = lang === "fa" ? "fa-IR" : "en-US";
+  const locale = { fa:"fa-IR", en:"en-US", zh:"zh-CN", ko:"ko-KR", ja:"ja-JP" }[lang];
   for (const [id, timeZone] of clockZones) {
     document.getElementById("clock-" + id).textContent =
       new Intl.DateTimeFormat(locale, { timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());

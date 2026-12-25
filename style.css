@@ -212,3 +212,7 @@ header, main, footer { position: relative; z-index: 1; }
 .divider::before, .divider::after { content:""; flex:1; height:1px; background:var(--border); }
 .modal-btn { width:100%; margin-top:.6rem; }
 #googleBtn { display:flex; justify-content:center; margin-top:1rem; }
+
+/* Gallery slot: fixed scale */
+.gallery { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.gallery img { width: 420px; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }

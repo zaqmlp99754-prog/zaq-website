@@ -338,3 +338,7 @@ body.locked header nav { pointer-events: none; opacity: .5; }
  background:rgba(255,255,255,.28);backdrop-filter:blur(6px);transition:transform .2s}
 .play-btn:hover{transform:scale(1.07)}
 .player-side{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;opacity:.9}
+
+.track-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.track{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 14px;text-align:start;cursor:pointer;font:inherit}
+.track.active{background:rgba(255,255,255,.32);border-color:#fff;font-weight:700}

@@ -690,7 +690,7 @@ document.addEventListener("click", (ev) => {
   // Browsers block sound before interaction: start on first tap/click anywhere
 })();
 
-/* ===== Music player UI ===== */
+/* ===== Music player: separate tracks, no loop ===== */
 (function () {
   const wave = document.getElementById("wave");
   if (!wave) return;
@@ -700,29 +700,38 @@ document.addEventListener("click", (ev) => {
     s.style.animationDelay = (i * 0.045) + "s";
     wave.appendChild(s);
   }
+  const tracks = [
+    { title: "City of Lights", src: window.AMBIENT_MUSIC },
+    { title: "Relaxing Piano", src: window.PIANO_MUSIC }
+  ];
   const playBtn = document.getElementById("playBtn");
   const player = document.querySelector(".player");
   const cur = document.getElementById("curTime");
-  let sec = 0, tick = null, on = false;
-  playBtn.addEventListener("click", () => {
-    on = !on;
-    playBtn.textContent = on ? "⏸" : "▶";
-    player.classList.toggle("playing", on);
-    clearInterval(tick);
-    if (on) tick = setInterval(() => {
-      sec++;
-      cur.textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
-    }, 1000);
+  const dur = document.getElementById("durTime");
+  const titleEl = document.querySelector(".player-title");
+  const audio = new Audio();
+  audio.loop = false;
+  let current = 0;
+  const fmt = (s) => isFinite(s) ? String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0") : "--:--";
+  function select(i, autoplay) {
+    current = i;
+    audio.src = tracks[i].src;
+    if (titleEl) titleEl.textContent = tracks[i].title;
+    document.querySelectorAll(".track").forEach((b,j)=>b.classList.toggle("active", j===i));
+    cur.textContent = "00:00"; dur.textContent = "--:--";
+    playBtn.textContent = "▶"; player.classList.remove("playing");
+    if (autoplay) audio.play().catch(()=>{});
+  }
+  document.querySelectorAll(".track").forEach((b) => {
+    b.addEventListener("click", () => select(Number(b.dataset.track), true));
   });
-})();
-
-/* Player plays generated royalty-free track */
-(function () {
-  const btn = document.getElementById("playBtn");
-  if (!btn || !window.AMBIENT_MUSIC) return;
-  const audio = new Audio(window.AMBIENT_MUSIC);
-  audio.loop = true; audio.volume = 0.9;
-  btn.addEventListener("click", () => {
+  playBtn.addEventListener("click", () => {
     if (audio.paused) audio.play().catch(()=>{}); else audio.pause();
   });
+  audio.addEventListener("play", () => { playBtn.textContent = "⏸"; player.classList.add("playing"); });
+  audio.addEventListener("pause", () => { playBtn.textContent = "▶"; player.classList.remove("playing"); });
+  audio.addEventListener("ended", () => { playBtn.textContent = "▶"; player.classList.remove("playing"); cur.textContent = "00:00"; });
+  audio.addEventListener("loadedmetadata", () => { dur.textContent = fmt(audio.duration); });
+  audio.addEventListener("timeupdate", () => { cur.textContent = fmt(audio.currentTime); });
+  select(0, false);
 })();

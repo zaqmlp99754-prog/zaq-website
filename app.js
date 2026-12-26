@@ -705,7 +705,7 @@ document.addEventListener("click", (ev) => {
     { title: "City of Lights", src: window.AMBIENT_MUSIC },
     { title: "Relaxing Piano", src: window.PIANO_MUSIC },
     { title: "Stop the Clock (English)", src: window.ENGLISH_MUSIC, lyrics: "Train ride through the city night\nBlurred in the glass, every shadow holds a memory\nEmpty seat, riding solo\nFeelings I keep hidden, quiet in the street\nEchoes of your voice, waves of light passing\nSearching for tomorrow tonight\n\nLet's dance tonight, just wait to stop the clock\nMoment is forever, like a record spinning round\nDon't ever stop, City of Lights\n\nEven when the sun comes up\nI won't forget the time\nThe neon streets tonight\nI won't forget the time" },
-    { title: "Winter Code", src: window.WINTER_MUSIC }
+    { title: "My Snowman", src: window.MY_SONG }
   ];
   const playBtn = document.getElementById("playBtn");
   const player = document.querySelector(".player");
@@ -791,10 +791,10 @@ document.addEventListener("click", (ev) => {
 (function () {
   const btn = document.getElementById("codePlay");
   if (!btn || !window.WINTER_MUSIC) return;
-  const audio = new Audio(window.WINTER_MUSIC);
+  const audio = new Audio(window.MY_SONG);
   btn.addEventListener("click", () => {
     if (audio.paused) { audio.play().catch(()=>{}); btn.textContent = "⏸ Pause"; }
-    else { audio.pause(); btn.textContent = "▶ Play Winter Code"; }
+    else { audio.pause(); btn.textContent = "▶ Play My Snowman"; }
   });
-  audio.addEventListener("ended", () => { btn.textContent = "▶ Play Winter Code"; });
+  audio.addEventListener("ended", () => { btn.textContent = "▶ Play My Snowman"; });
 })();

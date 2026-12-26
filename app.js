@@ -786,3 +786,15 @@ document.addEventListener("click", (ev) => {
     flakes.forEach(f=>{ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill(); f.y+=f.s; f.x+=Math.sin(f.y/40)*.4; if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width;} });
     requestAnimationFrame(snow); })();
 })();
+
+/* Code section play: music + typing restart together */
+(function () {
+  const btn = document.getElementById("codePlay");
+  if (!btn || !window.WINTER_MUSIC) return;
+  const audio = new Audio(window.WINTER_MUSIC);
+  btn.addEventListener("click", () => {
+    if (audio.paused) { audio.play().catch(()=>{}); btn.textContent = "⏸ Pause"; }
+    else { audio.pause(); btn.textContent = "▶ Play Winter Code"; }
+  });
+  audio.addEventListener("ended", () => { btn.textContent = "▶ Play Winter Code"; });
+})();

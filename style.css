@@ -408,3 +408,15 @@ img,canvas,video{max-width:100%}
 .modal-close{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:18px}
 .login-logo{width:64px;height:64px}
 #loginModal .modal-card h2{font-size:1.9rem}
+
+/* ===== Code typing (video style) ===== */
+.code-window{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(800px 420px at 50% 0%,#1b1440,#050510 70%);border:1px solid rgba(255,255,255,.14);padding:18px 20px 26px;transform:perspective(900px) rotateX(2deg);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.code-tabs{display:flex;gap:18px;font-family:Consolas,"Courier New",monospace;font-size:.85rem;color:#8b93b8}
+.code-tab.active{color:#cfd6ff;border-bottom:2px solid #7c5cff;padding-bottom:6px}
+.code-crumb{font-family:Consolas,"Courier New",monospace;font-size:.82rem;color:#7d86ad;margin:12px 0 18px}
+.code-crumb i{color:#00d4b8;font-style:normal}
+.code-body{position:relative;z-index:2;margin:0;font-family:Consolas,"Courier New",monospace;font-size:clamp(.95rem,3.4vw,1.45rem);line-height:1.75;font-weight:700;white-space:pre-wrap;word-break:break-word;min-height:340px;text-shadow:0 0 18px currentColor}
+.tok-kw{color:#c792ea}.tok-fn{color:#82aaff}.tok-var{color:#ffcb6b}.tok-str{color:#c3e88d}.tok-num{color:#f78c6c}.tok-punc{color:#89ddff}.tok-pink{color:#ff5ca8}.tok-teal{color:#00e5c7}
+.code-cursor{display:inline-block;width:3px;height:1.15em;background:#fff;vertical-align:-.18em;box-shadow:0 0 14px #fff;animation:blink 1s steps(1) infinite}
+#snowCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+@media (max-width:640px){.code-body{min-height:300px}.code-window{padding:14px 14px 20px}}

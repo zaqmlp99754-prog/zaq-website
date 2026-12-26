@@ -704,7 +704,8 @@ document.addEventListener("click", (ev) => {
   const tracks = [
     { title: "City of Lights", src: window.AMBIENT_MUSIC },
     { title: "Relaxing Piano", src: window.PIANO_MUSIC },
-    { title: "Stop the Clock (English)", src: window.ENGLISH_MUSIC, lyrics: "Train ride through the city night\nBlurred in the glass, every shadow holds a memory\nEmpty seat, riding solo\nFeelings I keep hidden, quiet in the street\nEchoes of your voice, waves of light passing\nSearching for tomorrow tonight\n\nLet's dance tonight, just wait to stop the clock\nMoment is forever, like a record spinning round\nDon't ever stop, City of Lights\n\nEven when the sun comes up\nI won't forget the time\nThe neon streets tonight\nI won't forget the time" }
+    { title: "Stop the Clock (English)", src: window.ENGLISH_MUSIC, lyrics: "Train ride through the city night\nBlurred in the glass, every shadow holds a memory\nEmpty seat, riding solo\nFeelings I keep hidden, quiet in the street\nEchoes of your voice, waves of light passing\nSearching for tomorrow tonight\n\nLet's dance tonight, just wait to stop the clock\nMoment is forever, like a record spinning round\nDon't ever stop, City of Lights\n\nEven when the sun comes up\nI won't forget the time\nThe neon streets tonight\nI won't forget the time" },
+    { title: "Winter Code", src: window.WINTER_MUSIC }
   ];
   const playBtn = document.getElementById("playBtn");
   const player = document.querySelector(".player");
@@ -738,4 +739,50 @@ document.addEventListener("click", (ev) => {
   audio.addEventListener("loadedmetadata", () => { dur.textContent = fmt(audio.duration); });
   audio.addEventListener("timeupdate", () => { cur.textContent = fmt(audio.currentTime); });
   select(0, false);
+})();
+
+/* ===== Code typing animation ===== */
+(function () {
+  const el = document.getElementById("typedCode");
+  if (!el) return;
+  const lines = [
+    [["async ","tok-kw"],["function ","tok-kw"],["forever","tok-fn"],["(you) {","tok-punc"]],
+    [["  i","tok-pink"],[".","tok-punc"],["want","tok-fn"],["(you)","tok-var"],[".","tok-punc"],["toKnow","tok-fn"],["({","tok-punc"]],
+    [["    that: ","tok-kw"],["\"my music never leaves\"","tok-str"]],
+    [["  });","tok-punc"]],
+    [["  cause","tok-kw"],[".","tok-punc"],["im","tok-pink"],["(","tok-punc"],["\"Alireza\"","tok-str"],[")","tok-punc"]],
+    [["    .","tok-punc"],["till","tok-fn"],["(death)","tok-pink"]],
+    [["    .","tok-punc"],["we","tok-kw"],[".","tok-punc"],["beFreezing","tok-teal"],["();","tok-punc"]],
+    [["  you","tok-var"],[".","tok-punc"],["are","tok-fn"],["(","tok-punc"],["my","tok-pink"],[".","tok-punc"],["home","tok-var"],[");","tok-punc"]],
+    [["  my","tok-kw"],[".","tok-punc"],["home","tok-var"],["(forAllSeasons);","tok-fn"]],
+    [["  so","tok-kw"],[".","tok-punc"],["comeOn","tok-fn"],["(","tok-punc"]],
+    [["    lets","tok-pink"],[".","tok-punc"],["go","tok-var"],["()","tok-punc"],[");","tok-punc"]],
+    [["  lets","tok-pink"],[".","tok-punc"],["go","tok-fn"],["(","tok-punc"]],
+    [["    belowZero","tok-teal"],["()","tok-punc"],[");","tok-punc"]],
+    [["  and","tok-kw"],[".","tok-punc"],["hideFrom","tok-fn"],["(","tok-punc"],["the","tok-var"],[".","tok-punc"],["sun","tok-var"],[");","tok-punc"]],
+    [["  i","tok-pink"],[".","tok-punc"],["love","tok-fn"],["(you, ","tok-var"],["\"forever\"","tok-str"],[");","tok-punc"]],
+    [["  where","tok-kw"],["(","tok-punc"],["we","tok-pink"],[".","tok-punc"],["have","tok-fn"],["(","tok-punc"],["\"some fun\"","tok-str"],[");","tok-punc"]],
+    [["  return ","tok-kw"],["my","tok-pink"],[".","tok-punc"],["snowman","tok-teal"],[" + ","tok-punc"],["me","tok-var"],[";","tok-punc"]],
+    [["}","tok-punc"]]
+  ];
+  let li = 0, ti = 0, ci = 0, started = false;
+  function type() {
+    if (li >= lines.length) { setTimeout(() => { el.innerHTML = ""; li = ti = ci = 0; type(); }, 6000); return; }
+    const [text, cls] = lines[li][ti];
+    let span = el.querySelector(`span[data-l="${li}-${ti}"]`);
+    if (!span) { span = document.createElement("span"); span.className = cls; span.dataset.l = li + "-" + ti; el.appendChild(span); }
+    span.textContent += text[ci++];
+    if (ci >= text.length) { ci = 0; ti++; if (ti >= lines[li].length) { el.appendChild(document.createTextNode("\n")); li++; ti = 0; } }
+    setTimeout(type, 42 + Math.random() * 55);
+  }
+  new IntersectionObserver((e) => { if (e[0].isIntersecting && !started) { started = true; type(); } }).observe(el);
+  /* snow */
+  const cv = document.getElementById("snowCanvas"), ctx = cv.getContext("2d");
+  let flakes = [];
+  function resize(){ cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
+    flakes = Array.from({length:90},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.6,s:Math.random()*1.1+.4})); }
+  resize(); addEventListener("resize", resize);
+  (function snow(){ ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle="rgba(255,255,255,.85)";
+    flakes.forEach(f=>{ ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill(); f.y+=f.s; f.x+=Math.sin(f.y/40)*.4; if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width;} });
+    requestAnimationFrame(snow); })();
 })();

@@ -394,3 +394,17 @@ img,canvas,video{max-width:100%}
   .modal-card h2{font-size:1.7rem}
   .modal-card input{padding:.62rem .9rem;margin:.28rem 0}
 }
+
+/* ===== Design audit fixes: login ===== */
+#loginModal .modal-card{direction:ltr;text-align:center}
+#loginModal input{text-align:left;direction:ltr}
+#loginModal .login-tabs{direction:ltr}
+#loginModal .tab{color:rgba(255,255,255,.85)}
+#loginModal .tab.active{color:#fff}
+#loginModal .hint,#loginModal .divider span{color:rgba(255,255,255,.92)}
+#emailLoginBtn{background:linear-gradient(90deg,#6d28ff,#00b8a9);color:#fff;font-weight:800;border:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+#sendCodeBtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.g-recaptcha{display:flex;justify-content:center;margin:10px 0}
+.modal-close{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:18px}
+.login-logo{width:64px;height:64px}
+#loginModal .modal-card h2{font-size:1.9rem}

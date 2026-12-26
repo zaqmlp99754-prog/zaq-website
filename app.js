@@ -439,8 +439,9 @@ const loginTexts = {
 };
 function applyLoginTexts() {
   const t = loginTexts.en;
-  document.getElementById("loginTitle").textContent = t.title;
-  document.querySelector("#loginModal .hint").textContent = t.sub;
+  const isSignup = document.getElementById("tabSignup").classList.contains("active");
+  document.getElementById("loginTitle").textContent = isSignup ? t.signup : t.title;
+  document.querySelector("#loginModal .hint").textContent = isSignup ? "Create your account" : t.sub;
   document.getElementById("tabLogin").textContent = t.login;
   document.getElementById("tabSignup").textContent = t.signup;
   document.getElementById("loginName").placeholder = t.name;

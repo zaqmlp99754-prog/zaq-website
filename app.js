@@ -67,7 +67,7 @@ translations.zh = {
   clockTitle:"世界时钟", clockText:"日本、美国和伊朗的实时时间——每秒更新。",
   navGallery:"相册", galleryTitle:"照片相册",
   clockJapan:"日本（东京）", clockAmerica:"美国（纽约）", clockIran:"伊朗（德黑兰）", navContact:"联系",
-  rolePrefix:"我是一名", statProjects:"在线项目", statLangs:"五种语言", statOnline:"在线",
+  rolePrefix:"我是一名", statProjects:"在线项目", statLangs:"种语言", statOnline:"在线",
   cryptoTitle:"加密货币实时价格", cryptoText:"价格实时来自全球市场，每秒更新。",
   hello:"你好，我是", tagline:"我玩 AI 语音和音乐工具，关注加密货币，并在网上创造新东西。",
   seeProjects:"查看项目", aboutTitle:"关于我",
@@ -85,7 +85,7 @@ translations.ko = {
   clockTitle:"세계 시간", clockText:"일본, 미국, 이란의 실시간 시간 — 매초 업데이트됩니다.",
   navGallery:"갤러리", galleryTitle:"사진 갤러리",
   clockJapan:"일본 (도쿄)", clockAmerica:"미국 (뉴욕)", clockIran:"이란 (테헤란)", navContact:"연락처",
-  rolePrefix:"저는", statProjects:"온라인 프로젝트", statLangs:"5개 언어", statOnline:"온라인",
+  rolePrefix:"저는", statProjects:"온라인 프로젝트", statLangs:"개 언어", statOnline:"온라인",
   cryptoTitle:"암호화폐 실시간 가격", cryptoText:"가격은 글로벌 시장에서 실시간으로 가져오며 매초 업데이트됩니다.",
   hello:"안녕하세요, 저는", tagline:"AI 음성·음악 도구를 즐기고, 암호화폐를 팔로우하며, 웹에서 새로운 것을 만듭니다.",
   seeProjects:"프로젝트 보기", aboutTitle:"소개",
@@ -103,7 +103,7 @@ translations.ja = {
   clockTitle:"世界時計", clockText:"日本、アメリカ、イランの現在時刻 — 毎秒更新されます。",
   navGallery:"ギャラリー", galleryTitle:"フォトギャラリー",
   clockJapan:"日本（東京）", clockAmerica:"アメリカ（ニューヨーク）", clockIran:"イラン（テヘラン）", navContact:"連絡先",
-  rolePrefix:"私は", statProjects:"公開プロジェクト", statLangs:"5言語", statOnline:"オンライン",
+  rolePrefix:"私は", statProjects:"公開プロジェクト", statLangs:"言語", statOnline:"オンライン",
   cryptoTitle:"暗号資産リアルタイム価格", cryptoText:"価格は世界市場からリアルタイムで取得し、毎秒更新されます。",
   hello:"こんにちは、私は", tagline:"AI音声・音楽ツールで遊び、暗号資産を追い、ウェブで新しいものを作っています。",
   seeProjects:"プロジェクトを見る", aboutTitle:"自己紹介",
@@ -489,12 +489,14 @@ applyLoginTexts();
   const err = (m) => { const e = document.getElementById("loginError"); e.textContent = m; e.hidden = false; };
   auth.onAuthStateChanged((user) => {
     if (user) {
+      const label = user.displayName || (user.email ? user.email.split("@")[0] : user.phoneNumber || "User");
       localStorage.setItem("siteUser", JSON.stringify({
-        name: user.displayName || user.email.split("@")[0], email: user.email, via: "firebase",
+        name: label, email: user.email || null, phone: user.phoneNumber || null, via: "firebase",
       }));
       document.getElementById("loginModal").hidden = true;
+      document.body.classList.remove("locked");
       const b = document.getElementById("loginBtn");
-      b.textContent = "👋 " + (user.displayName || user.email.split("@")[0]);
+      b.textContent = "👋 " + label;
     }
   });
   // Intercept email login/signup before the old local handler
@@ -541,7 +543,8 @@ applyLoginTexts();
   const err = (m) => { const e = document.getElementById("loginError"); e.textContent = m; e.hidden = false; };
   // Email verification gate: unverified email users stay locked
   auth.onAuthStateChanged(async (user) => {
-    if (user && !user.emailVerified) {
+    const isEmailUser = user && user.providerData && user.providerData.some((p) => p.providerId === "password");
+    if (isEmailUser && !user.emailVerified) {
       localStorage.removeItem("siteUser");
       document.body.classList.add("locked");
       document.getElementById("loginModal").hidden = false;

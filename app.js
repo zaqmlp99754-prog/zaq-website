@@ -803,3 +803,27 @@ document.addEventListener("click", (ev) => {
   });
   audio.addEventListener("ended", () => { btn.textContent = "▶ Play My Snowman"; });
 })();
+
+/* ===== Email link (passwordless) login ===== */
+(function () {
+  if (typeof firebase === "undefined" || !firebase.apps.length) return;
+  const auth = firebase.auth();
+  const err = (m) => { const e = document.getElementById("loginError"); e.textContent = m; e.hidden = false; };
+  const btn = document.getElementById("emailLinkBtn");
+  if (btn) btn.addEventListener("click", async () => {
+    const email = document.getElementById("loginEmail").value.trim();
+    if (!email) { err("Enter your email first."); return; }
+    try {
+      await auth.sendSignInLinkToEmail(email, { url: location.origin + location.pathname, handleCodeInApp: true });
+      localStorage.setItem("emailForSignIn", email);
+      err("Sign-in link sent. Open your email and tap the link.");
+    } catch (e) { err("Email link failed: " + e.message); }
+  });
+  if (auth.isSignInWithEmailLink(location.href)) {
+    let email = localStorage.getItem("emailForSignIn");
+    if (!email) email = prompt("Enter your email to finish sign-in");
+    if (email) auth.signInWithEmailLink(email, location.href)
+      .then(() => { localStorage.removeItem("emailForSignIn"); history.replaceState(null, "", location.pathname); })
+      .catch((e) => err("Email sign-in failed: " + e.message));
+  }
+})();

@@ -601,15 +601,17 @@ document.addEventListener("click", (ev) => {
     let phone = document.getElementById("loginPhone").value.trim().replace(/[\s-]/g, "");
     if (phone.startsWith("0")) phone = "+98" + phone.slice(1);
     if (!phone.startsWith("+")) { err("Enter phone with country code, e.g. +98912..."); return; }
+    err("Sending code...");
     try {
       if (!window._recaptchaVerifier) {
-        window._recaptchaVerifier = new firebase.auth.RecaptchaVerifier("sendCodeBtn", { size: "invisible" });
+        window._recaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptchaBox", { size: "invisible" });
+        await window._recaptchaVerifier.render();
       }
       confirmation = await auth.signInWithPhoneNumber(phone, window._recaptchaVerifier);
       document.getElementById("smsCode").hidden = false;
       document.getElementById("verifyCodeBtn").hidden = false;
       err("Code sent by SMS. Enter it below.");
-    } catch (e) { err("SMS failed: " + e.message); }
+    } catch (e) { err("SMS failed: " + e.message); if (window._recaptchaVerifier) { try { window._recaptchaVerifier.clear(); } catch (_) {} window._recaptchaVerifier = null; } }
   });
   document.getElementById("verifyCodeBtn").addEventListener("click", async () => {
     const code = document.getElementById("smsCode").value.trim();

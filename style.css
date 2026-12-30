@@ -421,3 +421,24 @@ img,canvas,video{max-width:100%}
 #snowCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
 @media (max-width:640px){.code-body{min-height:300px}.code-window{padding:14px 14px 20px}}
 .code-play{position:relative;z-index:3;margin-top:16px;background:linear-gradient(90deg,#6d28ff,#00b8a9);color:#fff;border:none;border-radius:999px;padding:12px 24px;font:inherit;font-weight:800;cursor:pointer}
+
+/* ===== Christmas / New Year theme ===== */
+.xmas-banner{position:relative;margin:22px 0 6px;border-radius:24px;overflow:hidden;border:1px solid rgba(255,215,130,.45);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 42px rgba(255,70,70,.18)}
+.xmas-banner img{display:block;width:100%;height:auto}
+.xmas-lights{position:absolute;top:0;left:0;right:0;height:26px;z-index:2;background:
+ radial-gradient(circle at 4% 16px,#ff4757 5px,transparent 6px),
+ radial-gradient(circle at 12% 10px,#ffd32a 5px,transparent 6px),
+ radial-gradient(circle at 20% 16px,#2ed573 5px,transparent 6px),
+ radial-gradient(circle at 28% 10px,#1e90ff 5px,transparent 6px),
+ radial-gradient(circle at 36% 16px,#ff6b81 5px,transparent 6px),
+ radial-gradient(circle at 44% 10px,#eccc68 5px,transparent 6px),
+ radial-gradient(circle at 52% 16px,#7bed9f 5px,transparent 6px),
+ radial-gradient(circle at 60% 10px,#70a1ff 5px,transparent 6px),
+ radial-gradient(circle at 68% 16px,#ff4757 5px,transparent 6px),
+ radial-gradient(circle at 76% 10px,#ffd32a 5px,transparent 6px),
+ radial-gradient(circle at 84% 16px,#2ed573 5px,transparent 6px),
+ radial-gradient(circle at 92% 10px,#ff6b81 5px,transparent 6px);
+ filter:drop-shadow(0 0 8px rgba(255,210,100,.9));animation:xmasBlink 1.6s ease-in-out infinite alternate}
+@keyframes xmasBlink{from{opacity:.65}to{opacity:1}}
+.hero h1{background:linear-gradient(90deg,#fff,#ffd7d7 35%,#ff6b6b 60%,#7bed9f 85%,#fff);-webkit-background-clip:text;background-clip:text}
+.section h2::after{background:linear-gradient(90deg,#ff4757,#ffd32a,#2ed573)}
